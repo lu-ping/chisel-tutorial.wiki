@@ -306,7 +306,7 @@ class DynamicMemorySearch(val n: Int, val w: Int) extends Module {
 }
 ```
  
-and found in $TUT_DIR/problems/DynamicMemorySearch.scala. Notice how it support depth and width parameters n and w and how the address width is computed from the depth. Run
+and found in $TUT_DIR/src/main/scala/problems/DynamicMemorySearch.scala. Notice how it support depth and width parameters n and w and how the address width is computed from the depth. Run
  
 ./run-problems DynamicMemorySearch
  
