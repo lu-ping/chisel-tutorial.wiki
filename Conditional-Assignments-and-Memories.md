@@ -82,11 +82,11 @@ class MemorySearch extends Module {
     val en      = Input(Bool()) 
     val done    = Input(Bool()) 
   })
-  val index  = Reg(init = UInt(0, width = 3)) 
-  val list   = Vec(0.U, UInt(4), UInt(15), UInt(14), 2.U, UInt(5), UInt(13)) 
+  val index  = RegInit(0.U(3.W)) 
+  val list   = Vec(0.U, 4.U, 15.U, 14.U, 2.U, 5.U, 13.U) 
   val memVal = list(index) 
  
-  val done = (memVal === io.target) || (index === UInt(7)) 
+  val done = (memVal === io.target) || (index === 7.U)
  
   unless (done) { 
     index := index + 1.U 
@@ -125,11 +125,13 @@ class BasicALU extends Module {
 Notice that this can easily be easily expanded to check many different conditions for more complicated arithmetic units or combinational blocks.
 
 ### Read Only Memories
-To instantiate read only memories in Chisel, we use a vector of constant literals and specify a literal type. For example, in order to instantiate an 4 entry read only memory with the values 0 to 3, the definition would look like the following:
+To instantiate read only memories in Chisel, we use a vector of constant literals. For example, in order to 
+instantiate an 4 entry read only memory with the values 0 to 3, the definition would look like the following:
+The width of the Vec is width of the widest argument
 
 ```scala 
 val numbers = 
-  Vec(0.U,1.U,2.U,3.U){ UInt(2.W) }
+  Vec(0.U, 1.U, 2.U, 3.U)
 ```
  
 Notice that we need to specify the type of literal in the ... braces following the literals. Accessing the values in the read only memory is the same as accessing an entry in a Vec. For example, to access the 2nd entry of the memory we would use:
