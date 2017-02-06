@@ -1,16 +1,16 @@
 ## Conditional Register Updates
-As shown earlier in the tutorial, conditional register updates are performed with the when block which takes a Bool value or some boolean expression to evaluate.
-In this section we more fully explore how to use this when conditional update structure.
+As shown earlier in the tutorial, conditional register updates are performed with the ```when``` block which takes a Bool value or some boolean expression to evaluate.
+In this section we more fully explore how to use this ```when``` conditional update structure.
 
-If a when block is used by itself, Chisel will assume that if the condition for the when block doesn’t evaluate to true, there is no update to the register value.
+If a ```when``` block is used by itself, Chisel will assume that if the condition for the ```when``` block doesn’t evaluate to true, there is no update to the register value.
 However, most of the time we don’t want to limit ourselves to a single conditional.
-Thus in Chisel we use .elsewhen and .otherwise statements to select between multiple possible register updates as shown in the following sections.
+Thus in Chisel we use ```.elsewhen``` and ```.otherwise``` statements to select between multiple possible register updates as shown in the following sections.
 
-### The .elsewhen Clause
+### The ```.elsewhen``` Clause
 When specifying a conditional update, we may want to check several conditions which we want to check in some order.
-To do this for register updates, we use a when ... .elsewhen structure.
+To do this for register updates, we use a ```when``` ... ```.elsewhen``` structure.
 This is analagous to an if... else if control structure in sequential programming.
-As with else if clauses, as many .elsewhen statements can be chained together in a single when block.
+As with else if clauses, as many ```.elsewhen``` statements can be chained together in a single ```when``` block.
 
 The general structure thus looks like:
 
@@ -44,14 +44,14 @@ class StackPointer(size:Int) extends Module {
 }
 ```
 
-Notice that in this implementation, the push signal has higher priority over the pop signal as it appears earlier in the when block.
+Notice that in this implementation, the push signal has higher priority over the pop signal as it appears earlier in the ```when``` block.
 
-### The .otherwise Clause
-In order to specify a default register update value if all the conditions in the when block fail to trigger, we use an .otherwise clause.
-The .otherwise clause is analagous to the else case that completes an if ... else block.
-The .otherwise statement must occur last in the when block.
+### The ```.otherwise``` Clause
+In order to specify a default register update value if all the conditions in the ```when``` block fail to trigger, we use an ```.otherwise``` clause.
+The ```.otherwise``` clause is analagous to the else case that completes an if ... else block.
+The ```.otherwise``` statement must occur last in the ```when``` block.
 
-The general structure for the complete when block now looks like:
+The general structure for the complete ```when``` block now looks like:
 
 ```scala
 when (<condition 1>) {<register update 1>} 
@@ -74,10 +74,10 @@ when(io.en && io.push && (sp != (size-1).U)) {
 }
 ```
  
-The explicit assignment to preserve the value of sp is redundant in this case but it captures the point of the .otherwise statement.
+The explicit assignment to preserve the value of sp is redundant in this case but it captures the point of the ```.otherwise``` statement.
 
 ### The unless Clause
-To complement the when statement, Chisel also supports an unless statement.
+To complement the ```when``` statement, Chisel also supports an unless statement.
 The unless statement is a conditional assignment that triggers only if the condition is false.
 The general structure for the unless statement is:
 
@@ -117,7 +117,7 @@ Notice that the unless statement is used to terminate the iteration if it see th
 Otherwise, it will continue to increment the index in memory until it finds the value in target or reaches the last index in the memory (7).
 
 ### Combinational Conditional Assignment
-You can also use the when .elsewhen .otherwise block to define combinational values that may take many values.
+You can also use the ```when``` ```.elsewhen``` ```.otherwise``` block to define combinational values that may take many values.
 For example, the following Chisel code show how to implement a basic arithmetic unit with 4 operations: add, subtract, and pass.
 In this example, we check the opcode to determine which operation to perform and conditionally assign the output.
 
@@ -203,7 +203,7 @@ val seqMem =
 ```
 
 ### Adding Write Ports
-To add write ports to the Mem, we use a when block to allow Chisel to infer a write port. Inside the when block, we specify the location and data for the write transaction. In general, adding a write port requires the following definition:
+To add write ports to the Mem, we use a ```when``` block to allow Chisel to infer a write port. Inside the ```when``` block, we specify the location and data for the write transaction. In general, adding a write port requires the following definition:
 
 ```scala
 when (<write condition> ) { 
@@ -232,8 +232,8 @@ when (wen) {
 Depending on the type of read behaviour specified, the syntax for adding read ports to Mem in Chisel is slightly different for combinational read and sequential read memories.
 
 Combinational Read Ports
-For combinational read memories, adding read ports to the memory simply amounts to placing an assignment inside a when block with some trigger condition.
-If you want Chisel to infer multiple read ports, simply add more assignments in the when definition.
+For combinational read memories, adding read ports to the memory simply amounts to placing an assignment inside a ```when``` block with some trigger condition.
+If you want Chisel to infer multiple read ports, simply add more assignments in the ```when``` definition.
 The general definition for read ports is thus:
 
 ```scala
@@ -244,7 +244,7 @@ when (<read condition>) {
 }
 ```
    
-For instance, if you wanted a 128 entry memory of 32 bit UInt values with two combinational read ports, with some read enable re and reads from addresses raddr1 and raddr2, we would use the following when block definition:
+For instance, if you wanted a 128 entry memory of 32 bit UInt values with two combinational read ports, with some read enable re and reads from addresses raddr1 and raddr2, we would use the following ```when``` block definition:
 
 ```scala
 ... 
@@ -262,7 +262,7 @@ Note that the type and width of the read_port1 and read_port2 should match the t
 
 Sequential Read Ports
 In order to add sequential read ports to the Chisel Mem class, Chisel requires that the output from the memory be assigned to a Reg type.
-Like the combinational read port, a sequential read assignment must occur in a when block.
+Like the combinational read port, a sequential read assignment must occur in a ```when``` block.
 The general structure for the definition of a sequential read port is as follows:
 
 ```scala
