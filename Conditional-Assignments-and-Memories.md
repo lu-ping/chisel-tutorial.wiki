@@ -164,7 +164,7 @@ val entry2 = numbers(2)
 
 ### Read-Write Memories
 Chisel contains a primitive for memories called Mem.
-Using the Mem class it is possible to construct multi-ported memory that can be sequential or combinational read.
+Using the Mem class it is possible to construct multi-ported memory that can be synchronous or asynchronous read.
 
 ### Basic Instantiation
 The Mem construction takes a memory size and a data type which it is composed of.
@@ -185,17 +185,17 @@ val myMem = Mem(128, UInt(32.W))
 Note that when constructing a memory in Chisel, the initial value of memory contents cannot be specified.
 Therefore, you should never assume anything about the initial contents of your Mem class.
 
-### Sequential vs. Combinational Read
-It is possible to specify either combinational or sequential read behavior.
+### Synchronous vs. Asynchronous Read
+It is possible to specify either synchronous or asynchronous read behavior.
 
-For instance, if we wanted a combinational read 128 entry memory of 32 bit UInt types, we would use the following definition:
+For instance, if we wanted an asynchronous read 128 entry memory of 32 bit UInt types, we would use the following definition:
 
 ```scala
 val combMem = 
   Mem(128, UInt(32.W))
 ```
  
-Likewise, if we wanted a sequential read 128 entry memory of 32 bit UInt types, we use a SeqMem object:
+Likewise, if we wanted a synchronous read 128 entry memory of 32 bit UInt types, we use a SeqMem object:
 
 ```scala
 val seqMem = 
@@ -229,10 +229,10 @@ when (wen) {
 <what is the behavior of multiple write ports?>
 
 ### Adding Read Ports
-Depending on the type of read behaviour specified, the syntax for adding read ports to Mem in Chisel is slightly different for combinational read and sequential read memories.
+Depending on the type of read behaviour specified, the syntax for adding read ports to Mem in Chisel is slightly different for asynchronous read and synchronous read memories.
 
-Combinational Read Ports
-For combinational read memories, adding read ports to the memory simply amounts to placing an assignment inside a ```when``` block with some trigger condition.
+Asynchronous Read Ports
+For asynchronous read memories, adding read ports to the memory simply amounts to placing an assignment inside a ```when``` block with some trigger condition.
 If you want Chisel to infer multiple read ports, simply add more assignments in the ```when``` definition.
 The general definition for read ports is thus:
 
@@ -244,7 +244,7 @@ when (<read condition>) {
 }
 ```
    
-For instance, if you wanted a 128 entry memory of 32 bit UInt values with two combinational read ports, with some read enable re and reads from addresses raddr1 and raddr2, we would use the following ```when``` block definition:
+For instance, if you wanted a 128 entry memory of 32 bit UInt values with two asynchronous read ports, with some read enable re and reads from addresses raddr1 and raddr2, we would use the following ```when``` block definition:
 
 ```scala
 ... 
@@ -260,10 +260,10 @@ when (re) {
  
 Note that the type and width of the read_port1 and read_port2 should match the type and width of the entries in the Mem.
 
-Sequential Read Ports
-In order to add sequential read ports to the Chisel Mem class, Chisel requires that the output from the memory be assigned to a Reg type.
-Like the combinational read port, a sequential read assignment must occur in a ```when``` block.
-The general structure for the definition of a sequential read port is as follows:
+Synchronous Read Ports
+In order to add synchronous read ports to the Chisel Mem class, Chisel requires that the output from the memory be assigned to a Reg type.
+Like the asynchronous read port, a synchronous read assignment must occur in a ```when``` block.
+The general structure for the definition of a synchronous read port is as follows:
 
 ```scala
 ... 
