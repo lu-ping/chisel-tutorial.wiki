@@ -7,20 +7,20 @@ Below is the *ByteSelector.scala* module definition from the previous tutorial a
 ```scala
 package TutorialExamples
 
-import Chisel._
+import chisel3._
 
 class ByteSelector extends Module {
   val io = IO(new Bundle {
-    val in     = UInt(INPUT, 32)
-    val offset = UInt(INPUT, 2)
-    val out    = UInt(OUTPUT, 8)
+    val in     = Input(UInt(32.W))
+    val offset = Input(UInt(2.W))
+    val out    = Output(UInt(8.W))
   })
-  io.out := UInt(0, width = 8)
-  when (io.offset === UInt(0)) {
+  io.out := 0.U
+  when (io.offset === 0.U) {
     io.out := io.in(7,0)
-  } .elsewhen (io.offset === UInt(1)) {
+  } .elsewhen (io.offset === 1.U) {
     io.out := io.in(15,8)
-  } .elsewhen (io.offset === UInt(2)) {
+  } .elsewhen (io.offset === 2.U) {
     io.out := io.in(23,16)
   } .otherwise {
     io.out := io.in(31,24)
@@ -128,9 +128,9 @@ In this assignment, write a tester for the *Max2* circuit:
 ```scala
 class Max2 extends Module {
   val io = IO(new Bundle {
-    val in0 = UInt(INPUT,  8)
-    val in1 = UInt(INPUT,  8)
-    val out = UInt(OUTPUT, 8)
+    val in0 = Input(UInt(8.W))
+    val in1 = Input(UInt(8.W))
+    val out = Input(UInt(8.W))
   })
   io.out := Mux(io.in0 > io.in0, io.in0, io.in1)
 }
