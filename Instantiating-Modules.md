@@ -69,10 +69,10 @@ For instance, if we wanted to instantiate a 10 entry vector of 5 bit UInt values
 val ufix5_vec10 := Vec(Seq.fill(10) { UInt(5.W) })
 ```
 
-If we want to define a vector of registers...
+If we want to define a register of vector...
 
 ```scala
-val reg_vec32 := Vec(Seq.fill(32){ Reg() })
+val reg_vec32 = Reg(Vec(Seq.fill(32){ UInt() }))
 ```
 
 In order to assign to a particular value of the `Vec`, we simply assign the target value to the vector at a specified index.
