@@ -11,15 +11,15 @@ For example, suppose we would like to construct a 4-bit adder using multiple cop
 
 The Chisel source code is shown below.
 
-``` scala
+```scala
 // A 4-bit adder with carry in and carry out
 class Adder4 extends Module {
   val io = IO(new Bundle {
-    val A    = UInt(INPUT, 4)
-    val B    = UInt(INPUT, 4)
-    val Cin  = UInt(INPUT, 1)
-    val Sum  = UInt(OUTPUT, 4)
-    val Cout = UInt(OUTPUT, 1)
+    val A    = Input(UInt(4.W))
+    val B    = Input(UInt(4.W))
+    val Cin  = Input(UInt(1.W))
+    val Sum  = Output(UInt(4.W))
+    val Cout = Output(UInt(1.W))
   })
   // Adder for bit 0
   val Adder0 = Module(new FullAdder())
@@ -58,35 +58,34 @@ If a port is not connected, the Chisel compiler may optimize away portions of yo
 
 The `Vec` class allows you to create an indexable vector in Chisel which can be filled with any expression that returns a chisel data type.
 The general syntax for a `Vec` declaration is given by:
-``` scala
-val myVec = 
-  Vec(Seq.fill( <number of elements> ) { <data type> })
+```scala
+val myVec = Vec(Seq.fill( <number of elements> ) { <data type> })
 ```
 Where `<number of elements>` corresponds to how long the vector is and `<data type>` corresponds to what type of class the vector contains.
 
 For instance, if we wanted to instantiate a 10 entry vector of 5 bit UInt values, we would use:
 
-``` scala
-val ufix5_vec10 := Vec(Seq.fill(10) { UInt(width = 5) })
+```scala
+val ufix5_vec10 := Vec(Seq.fill(10) { UInt(5.W) })
 ```
 
-If we want to define a vector of registers...
+If we want to define a register of vector...
 
-``` scala
-val reg_vec32 := Vec(Seq.fill(32){ Reg() })
+```scala
+val reg_vec32 = Reg(Vec(Seq.fill(32){ UInt() }))
 ```
 
 In order to assign to a particular value of the `Vec`, we simply assign the target value to the vector at a specified index.
 For instance, if we wanted to assign a UInt value of zero to the first register in the above example, the assignment would look like:
 
-``` scala
-reg_vec32(0) := UInt(0)
+```scala
+reg_vec32(0) := 0.U
 ```
 
 To access a particular element in the vector at some index, we specify the index of the vector.
 For example, to extract the 5th element of the register vector in the above example and assign it to some value `reg5`, the assignment would look like:
 
-``` scala
+```scala
 val reg5 = reg_vec(5)
 ```
 
@@ -94,7 +93,7 @@ The syntax for the `Vec` class is slightly different when instantiating a vector
 To specify a vector of modules, we use the `io` bundle when specifying the type of the vector.
 For example, in order to specify a `Vec` with 16 modules , say `FullAdder`s in this case, we would use the following declaration:
 
-``` scala
+```scala
 val FullAdders = 
   Vec(Seq.fill(16){ Module(new FullAdder()).io })
 ```
@@ -107,15 +106,15 @@ For how to actually access the `io` on the vector modules, refer to the next sec
 The next assignment is to construct a simple bit shift register.
 The following is a the template from `$TUT_DIR/src/main/scala/problems/VecShiftRegisterSimple.scala`:
 
-``` scala
+```scala
 class VecShiftRegisterSimple extends Module {
   val io = IO(new Bundle {
-    val in  = UInt(INPUT,  8)
-    val out = UInt(OUTPUT, 8)
+    val in  = Input(UInt(8.W))
+    val out = Output(UInt(8.W))
   })
-  val delays = Vec(Seq.fill(4){ Reg(UInt(width = 8)) })
+  val delays = Reg(Vec(Seq.fill(4){ UInt(8.W) }))
   ...
-  io.out := UInt(0)
+  io.out := 0.U
 }
 ```
 
@@ -129,22 +128,22 @@ Like Verilog, Chisel allows you to pass parameters to specify certain aspects of
 In order to do this, we add a parameter in the Module declaration to our Chisel definition.
 For a carry ripple adder, we would like to parametrize the width to some integer value `n` as shown in the following example:
 
-``` scala
+```scala
 
 // A n-bit adder with carry in and carry out
 class Adder(n: Int) extends Module {
   val io = IO(new Bundle {
-    val A    = UInt(INPUT, n)
-    val B    = UInt(INPUT, n)
-    val Cin  = UInt(INPUT, 1)
-    val Sum  = UInt(OUTPUT, n)
-    val Cout = UInt(OUTPUT, 1)
+    val A    = Input(UInt(n.W))
+    val B    = Input(UInt(n.W))
+    val Cin  = Input(UInt(1.W))
+    val Sum  = Output(UInt(n.W))
+    val Cout = Output(UInt(1.W))
   })
   // create a vector of FullAdders
   val FAs = Vec(Seq.fill(n){ Module(new FullAdder()).io })
 
   // define carry and sum wires
-  val carry = Vec(Seq.fill(n+1){ UInt(width = 1) })
+  val carry = Vec(Seq.fill(n+1){ UInt(1.W) })
   val sum   = Vec(Seq.fill(n){ Bool() } )
 
   // first carry is the top level carry in
@@ -176,27 +175,27 @@ However, you will see in more advanced tutorials that Chisel can offer more powe
 Instantiating a parametrized module is very similar to instantiating an unparametrized module except that we must provide arguments for the parameter values.
 For instance, if we wanted to instantiate a 4-bit version of the `Adder` module we defined above, it would look like:
 
-``` scala
+```scala
 val adder4 = Module(new Adder(4))
 ```
 
 % Martin: Shouldn't this be called ``named'' parameter instead of ``explicite''?
 We can also instantiate the `Adder` by explicitly specifying the value of it parameter `n` like the this:
 
-``` scala
+```scala
 val adder4 = Module(new Adder(n = 4))
 ```
 
 Explicitly specifying the parameter is useful when you have a module with multiple parameters.
 Suppose you have a parametrized FIFO module with the following module definition:
 
-``` scala
+```scala
 class FIFO(width: Int, depth: Int) extends Module {...}
 ```
 
 You can explicitly specify the parameter values in any order:
 
-``` scala
+```scala
 val fifo1 = Module(new FIFO(16, 32))
 val fifo2 = Module(new FIFO(width = 16, depth = 32))
 val fifo3 = Module(new FIFO(depth = 32, width = 16))
@@ -204,97 +203,6 @@ val fifo3 = Module(new FIFO(depth = 32, width = 16))
 
 All of the above definitions pass the same parameters to the FIFO module.
 Notice that when you explicitly assign the parameter values, they can occur in any order you want such as the definition for fifo3.
-
-## Advanced Parametrization
-
-Although parameters can be passed explicitly through a Module's constructor, this technique does not scale when parameterizing large designs with many generic components.
-For a more detailed explanation of why a better parameterization method is needed, please see the Advanced Parameterization Manual.
-In addition, this manual explains heuristics for how to organize and parameterize large designs, which we highly recommend one reads prior to using this functionality in a design.
-The following, however, is a basic introduction.
-
-Every Module has its own `params` object, which acts as a dictionary.
-Querying this object is shown below.
-
-``` scala
-val width = params[Int]('width')
-```
-
-If `params` is queried and no parameter matches the query, Chisel throws a `ParameterUndefinedException`.
-Notice the query return type must be provided.
-
-When a parent Module creates a child Module, the parent's `params` object is automatically cloned and passed to the child.
-In the following example, suppose the parent's params object returns `10` when queried for width.
-Because the `Parent` `params` object is automatically cloned for `Child`, the `Child` query also returns `10`.
-
-``` scala
-class Parent extends Module {
-  val io = IO(new Bundle { ...
-  })
-  val width = params[Int]('width') // returns 10
-  // create child Module implicitly passing params
-  val child = Module(new Child) 
-}
-class Child extends Module {
-  val io = IO(new Bundle { ...
-  })
-  val width = params[Int]('width') // returns 10
-}
-```
-
-Suppose a parent Module wants to override or add parameters to its child's `params` object.
-This case requires adding a partial function (a Scala way of defining key-value mappings) to the `Child` Module constructor:
-
-``` scala
-class Parent extends Module {
-  val io = IO(new Bundle { ...
-  })
-  val width = params[Int]('width') // returns 10
-  val n = params[Int]('n') // returns 20
-  // Partial function is added to Module constructor
-  val child = Module(new Child,{'n' => 40})
-}
-class Child extends Module {
-  val io = IO(new Bundle { ...
-  })
-  val width = params[Int]('width') // returns 10
-  val n = params[Int]('n') // returns 40
-}
-```
-
-An example which is impossible to do with simple parameterization, but simple with the advanced parameterization, is when using a generic `Mesh` generator with a custom `MyRouter` Module.
-The existing source code might look like:
-
-``` scala
-class Mesh(routerConstructor: () => Router, n:Int) extends Module {
-  val io = IO(new Bundle { ...
-  })
-  val routers = Vec(Seq.fill(n){Module(routerConstructor())})
-  hookUpRouters(routers)
-}
-```
-
-However, our custom `MyRouter` Module requires a parameter, `RoutingFunction` that we want to sweep for a design space evaluation.
-Using the simple parameterization method would require a change to the `Mesh` Module's constructor to include `RoutingFunction`.
-
-
-Alternatively, one can use the `params` object to implicitly pass the `RoutingFunction`:
-
-``` scala
-class MyRouter extends Module {
-  val io = IO(new Bundle { ...
-  })
-  val myRoutingFunction = params[RoutingFunction]('r')
-  ...
-}
-class Top extends Module {
-  val io = IO(new Bundle { ...
-  })
-  val mesh = Module(new Mesh(() => new MyRouter),{'r' => new RoutingFunction})
-}
-```
-
-For more advanced uses, tips, and tricks, please see the Advanced Parameterization Manual, in the documentation section of the website or the doc/parameters directory of the git repo.
-This is an evolving area and the documentation may not be as up-to-date as the code.
 
 ## Built In Primitives
 
@@ -314,7 +222,7 @@ Two of the inputs correspond to the data values `A` and `B` that we would like t
 The first input `select`, which is a Bool type, determines which one to output.
 A `select` value of `true` will output the value `A`, while a `select` value of `false` will pass `B`.
 
-``` scala
+```scala
 val out = Mux(select, A, B)
 ```
 
@@ -326,15 +234,15 @@ Notice how using the `Mux` primitive type abstracts away the logic structures re
 The next assignment is to construct an adder with a parameterized width and using the built in addition operator `+`.
 The following is a the template from `$TUT_DIR/src/main/scala/problems/Adder.scala`:
 
-``` scala
+```scala
 class Adder(val w: Int) extends Module {
   val io = IO(new Bundle {
-    val in0 = UInt(INPUT,  1)
-    val in1 = UInt(INPUT,  1)
-    val out = UInt(OUTPUT, 1)
+    val in0 = Input(UInt(1.W))
+    val in1 = Input(UInt(1.W))
+    val out = Input(UInt(1.W))
   })
   ...
-  io.out := UInt(0)
+  io.out := 0.U
 }
 ```
 
@@ -344,7 +252,7 @@ Notice how `val` is added to the width parameter value to allow the width to be 
 
 Edit your copy of `$TUT_DIR/src/main/scala/problems/Adder.scala` and run:
 
-``` bash
+```bash
 ./run-problem.sh Adder
 ```
 
@@ -356,7 +264,7 @@ until your circuit passes the tests.
 
 %The instantiation would look something like this:
 %
-%``` scala
+%```scala
 %// where n is the width of A and m is the width of B
 %val mux = Module(new Mux(n, m))
 %mux.io.select := select

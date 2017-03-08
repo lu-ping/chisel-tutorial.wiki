@@ -10,11 +10,11 @@ Consider the simple *FullAdder* circuit from previous tutorial that determines t
 ```scala
 class FullAdder extends Module {
   val io = IO(new Bundle {
-    val a    = UInt(INPUT, 1)
-    val b    = UInt(INPUT, 1)
-    val cin  = UInt(INPUT, 1)
-    val sum  = UInt(OUTPUT, 1)
-    val cout = UInt(OUTPUT, 1)
+    val a    = Input(UInt(1.W))
+    val b    = Input(UInt(1.W))
+    val cin  = Input(UInt(1.W))
+    val sum  = Output(UInt(1.W))
+    val cout = Output(UInt(1.W))
   })
 
   // Generate the sum
@@ -42,10 +42,10 @@ In the previous examples we have been using the UInt type which is an unsigned i
 ```scala
 class BasicALU extends Module {
   val io = IO(new Bundle {
-    val a = UInt(INPUT, 4)
-    val b = UInt(INPUT, 4)
-    val opcode = UInt(INPUT, 4)
-    val out = UInt(OUTPUT, 4)
+    val a = Input(UInt(4.W))
+    val b = Input(UInt(4.W))
+    val opcode = Input(UInt(4.W))
+    val out = Output(UInt(4.W))
   })
   io.out := 0.U //THIS SEEMS LIKE A HACK/BUG
   when (io.opcode === 0.U) {
@@ -121,12 +121,12 @@ A more concrete example of bit extraction in action is shown below. In this exam
 ```scala
 class ByteSelector extends Module {
   val io = IO(new Bundle {
-    val in     = UInt(INPUT, 32)
-    val offset = UInt(INPUT, 2)
-    val out    = UInt(OUTPUT, 8)
+    val in     = Input(UInt(32.W))
+    val offset = Input(UInt(2.W))
+    val out    = Output(UInt(8.W))
   })
-  io.out := UInt(0, width=8)
-  when (io.offset === UInt(0, width=2)) {
+  io.out := 0.UInt(8.W)
+  when (io.offset === 0.UInt(2.W)) {
     io.out := io.in(7,0)
   } .elsewhen (io.offset === 1.U) {
     io.out := io.in(15,8)
@@ -142,8 +142,8 @@ class ByteSelector extends Module {
 Chisel also allows you to easily concatenate bits together using *Cat*. Suppose you have a data bus that you would like to drive with two seperate words *A* and *B*. In order to concatenate these two values together we simply sa:
 
 ```scala
-val A = UInt(width = 32)
-val B = UInt(width = 32)
+val A = UInt(32.W)
+val B = UInt(32.W)
 val bus = Cat(A, B) // concatenate A and B
 ```
 
@@ -160,11 +160,11 @@ by filling in the following module:
 ```scala
 class LFSR16 extends Module {
   val io = IO(new Bundle {
-    val inc = Bool(INPUT)
-    val out = UInt(OUTPUT, 16)
+    val inc = Input(Bool())
+    val out = Output(UInt(16.W))
   })
   // ...
-  io.out := UInt(0)
+  io.out := 0.U
 }
 ```
 found in *$TUT_DIR/src/main/scala/problems/LFSR16.scala*+.
@@ -188,10 +188,10 @@ Consider the following example where we multiply two 16 bit numbers *A* and *B* 
 ```scala
 class HiLoMultiplier() extends Module {
   val io = IO(new Bundle {
-    val A  = UInt(INPUT, 16)
-    val B  = UInt(INPUT, 16)
-    val Hi = UInt(OUTPUT, 16)
-    val Lo = UInt(OUTPUT, 16)
+    val A  = Input(UInt(16.W))
+    val B  = Input(UInt(16.W))
+    val Hi = Output(UInt(16.W))
+    val Lo = Output(UInt(16.W))
   })
   val mult = io.A * io.B
   io.Lo := mult(15, 0)
@@ -298,8 +298,8 @@ when (change) {            // exec if change is true
 You can instantiate a Bool value like this:
 
 ```scala
-val true_value  = Bool(true)
-val false_value = Bool(false)
+val true_value  = true.B
+val false_value = false.B
 ```
 
 % As shown in the *BasicALU* example, in order to use a Bool value as a UInt type and assign it to an output, a cast to UInt is required.
@@ -310,31 +310,32 @@ When assigning values, it is required that you assign a value of the same type. 
 
 ```scala
   ...
-  val io  = new Bundle {
-    val in  = UInt(INPUT, 2)
-    val out = UInt(OUTPUT, 1)
+  val io  = IO(new Bundle {
+    val in  = Input(UInt(2.W))
+    val out = Output(UInt(1.W))
   }
   // attempted Bool assignment to UInt
-  io.out := (in === UInt(0)) 
+  io.out := (in === 0.U) 
   ...
 ```
 
-The correct way to perform the intended operation is to cast the resulting Bool type to a UInt using the *toUInt()* cast. The correct Chisel code will look like:
+The correct way to perform the intended operation is to cast the resulting Bool type to a UInt using
+ the *asUInt()* cast. The correct Chisel code will look like:
 
 ```scala
   ...
   val io = IO(new Bundle {
-    val in  = UInt(INPUT, 2)
-    val out = UInt(OUTPUT, 1)
+    val in  = Input(UInt(2.W))
+    val out = Output(UInt(1.W))
   })
-  io.out := (in === UInt(0)).toUInt() // UInt cast
+  io.out := (in === UInt(0)).asUInt // UInt cast
   ...
 ```
 
 Some of the common casts that you may use are:
 
- - toUInt()
- - toSInt()
- - toBool()
+ - asUInt()
+ - asSInt()
+ - asBool()
 
 [Prev (The Basics)](The Basics)  [Next (Instantiating Modules)](Instantiating Modules)
