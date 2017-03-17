@@ -3,15 +3,15 @@
 Often times parametrization requires instantiating multiple components which are connected in a very regular structure.
 A revisit to the parametrized `Adder` component definition shows the `for` loop construct in action:
 
-``` scala
+```scala
 // A n-bit adder with carry in and carry out
 class Adder(n: Int) extends Module {
   val io = IO(new Bundle {
-    val A    = UInt(INPUT, n)
-    val B    = UInt(INPUT, n)
-    val Cin  = UInt(INPUT, 1)
-    val Sum  = UInt(OUTPUT, n)
-    val Cout = UInt(OUTPUT, 1)
+    val A    = Input(UInt(n.W))
+    val B    = Input(UInt(n.W))
+    val Cin  = Input(UInt(1.W))
+    val Sum  = Output(UInt(n.W))
+    val Cout = Output(UInt(1.W))
   })
   // create a vector of FullAdders
   val FAs   = Vec.fill(n){ Module(new FullAdder()).io }
@@ -52,12 +52,12 @@ This is particularly useful when you want to turn certain features of your imple
 For instance, suppose we have several simple counters that we would like to package up into a general purpose counter module: UpCounter, DownCounter, and OneHotCounter.
 From the definitions below, we notice that for these simple counters, the I/O interfaces and parameters are identical:
 
-``` scala
+```scala
 // Simple up counter that increments from 0 and wraps around
 class UpCounter(CounterWidth:Int) extends Module {
   val io = IO(new Bundle {
-    val output = UInt(OUTPUT, CounterWidth)
-    val ce     = Bool(INPUT)
+    val output = Output(UInt(CounterWidth.W))
+    val ce     = Input(Bool())
   })...
 }
 
@@ -65,8 +65,8 @@ class UpCounter(CounterWidth:Int) extends Module {
 // 2^CounterWidth-1 then wraps around
 class DownCounter(CounterWidth:Int) extends Module{
   val io = IO(new Bundle {
-    val output = UInt(OUTPUT, CounterWidth)
-    val ce     = Bool(INPUT)
+    val output = Output(UInt(CounterWidth.W))
+    val ce     = Input(Bool())
   })...
 }
 
@@ -74,8 +74,8 @@ class DownCounter(CounterWidth:Int) extends Module{
 // to CounterWidth-1 then wraps around
 class OneHotCounter(CounterWidth:Int) extends Module {
   val io = IO(new Bundle {
-      val output = UInt(OUTPUT, CounterWidth)
-      val ce     = Bool(INPUT)
+    val output = Output(UInt(CounterWidth.W))
+    val ce     = Input(Bool())
   })...
 }
 ```
@@ -83,12 +83,12 @@ class OneHotCounter(CounterWidth:Int) extends Module {
 We could just instantiate all three of these counters and multiplex between them but if we needed one at any given time this would be a waste of hardware.
 In order to choose between which of these three counters we want to instantiate, we can use Scala's `if, else if, else` statements to tell Chisel how to pick which component to instantiate based on a `CounterType` parameter:
 
-``` scala
+```scala
 class Counter(CounterWidth: Int, CounterType: String) 
     extends Module {
   val io = IO(new Bundle {
-    val output = UInt(OUTPUT, CounterWidth)
-    val ce     = Bool(INPUT)
+    val output = Output(UInt(CounterWidth.W))
+    val ce     = Input(Bool())
   })
   if (CounterType == "UpCounter") {
      val upcounter = new UpCounter(CounterWidth)
@@ -104,7 +104,7 @@ class Counter(CounterWidth: Int, CounterType: String)
     io.output := onehotcounter.io.output
   } else {
     // default output 1
-    io.output := UInt(1)
+    io.output := 1.U
   }
 }
 ```
@@ -112,7 +112,7 @@ class Counter(CounterWidth: Int, CounterType: String)
 By consolidating these three counter components into a single `Counter` module, we can instantiate a different counter by simply changing the parameter `CounterType`.
 For instance:
 
-``` scala
+```scala
 // instantiate a down counter of width 16
 val downcounter = 
   Module(new Counter(16, "DownCounter"))
@@ -134,13 +134,13 @@ Chisel also allows the usage of the Scala `def` statement to define Chisel code 
 These `def` statements can be packaged into a Scala Object and then called inside a Module.
 The following Chisel code shows an alternate implementation of an counter using `def` that increments by `amt` if the `inc` signal is asserted.
 
-``` scala 
+```scala
 object Counter {
   def wrapAround(n: UInt, max: UInt) = 
-    Mux(n > max, UInt(0), n)
+    Mux(n > max, 0.U, n)
 
   def counter(max: UInt, en: Bool, amt: UInt) = {
-    val x = Reg(init = UInt(0, max.getWidth))
+    val x = RegInit(0.U(max.getWidth))
     x := wrapAround(x + amt, max)
     x
   }
@@ -148,11 +148,11 @@ object Counter {
 
 class Counter extends Module {
   val io = IO(new Bundle {
-    val inc = Bool(INPUT)
-    val amt = UInt(INPUT,  4)
-    val tot = UInt(OUTPUT, 8)
+    val inc = Input(Bool())
+    val amt = Input(UInt(4.W))
+    val tot = Output(UInt(8.W))
   })
-  io.tot := counter(UInt(255), io.inc, io.amt)
+  io.tot := counter(255.U, io.inc, io.amt)
 }
 ```
  
@@ -164,14 +164,14 @@ In this example, we use calls to subroutines defined in the `Counter` object in 
 The next assignment is to construct a bit shift register with delay parameter.
 The following is a the template from `$TUT_DIR/src/main/scala/problems/VecShiftRegisterParam.scala`:
 
-``` scala
+```scala
 class VecShiftRegisterParam(val n: Int, val w: Int) extends Module {
   val io = IO(new Bundle {
-    val in  = UInt(INPUT,  w)
-    val out = UInt(OUTPUT, w)
+    val in  = Input(UInt(w.W))
+    val out = Output(UInt(w.W))
   })
   ...
-  io.out := UInt(0)
+  io.out := 0.U
 }
 ```
 
@@ -182,7 +182,7 @@ allow those values to be accessible from the tester.
 
 Edit `$TUT_DIR/src/main/scala/problems/VecShiftRegisterParam.scala` and run:
 
-``` bash
+```bash
 ./run-problem.sh VecShiftRegisterParam
 ```
 
@@ -193,36 +193,36 @@ until your circuit passes the tests.
 The next assignment is to write a 16x16 multiplication table using `Vec`.
 The following is a the template from `$TUT_DIR/src/main/scala/problems/Mul.scala`:
 
-``` scala
+```scala
 class Mul extends Module {
   val io = IO(new Bundle {
-    val x   = UInt(INPUT,  4)
-    val y   = UInt(INPUT,  4)
-    val z   = UInt(OUTPUT, 8)
+    val x   = Input(UInt(4.W))
+    val y   = Input(UInt(4.W))
+    val z   = Output(UInt(8.W))
   })
   val muls = new ArrayBuffer[UInt]()
 
   // flush this out ...
 
-  io.z := UInt(0)
+  io.z := 0.U
 }
 ```
 
 As a hint build the lookup table using a rom constructed from the `tab` lookup table represented as a Scala ArrayBuffer with incrementally added elements (using \verb!+=!):
 
-``` scala
+```scala
 val tab = Vec(muls)
 ```
 
 and lookup the result using an address formed from the `x` and `y` inputs as follows:
 
-``` scala
+```scala
 io.z := tab(Cat(io.x, io.y))
 ```
 
 Edit `$TUT_DIR/src/main/scala/problems/Mul.scala` and run:
 
-``` bash
+```bash
 ./run-problem.sh Mul
 ```
 
