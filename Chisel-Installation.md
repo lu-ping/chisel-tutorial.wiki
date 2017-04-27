@@ -52,4 +52,4 @@ chisel-tutorial
        - util/
          - TutorialRunner.scala
 
-[Prev (Chisel Installation)](Chisel-Installation) [Next (Conditional Assignments and Memories)](Conditional-Assignments-and-Memories)
+[Prev (Basic Types and Operations)](Basic-Types-and-Operations) [Next (Conditional Assignments and Memories)](Conditional-Assignments-and-Memories)
