@@ -52,4 +52,4 @@ chisel-tutorial
        - util/
          - TutorialRunner.scala
 
- - [Next (The Basics)](The Basics)
+ - [Next (The Basics)](The-Basics)
