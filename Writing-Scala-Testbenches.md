@@ -170,4 +170,4 @@ until the circuit passes your tests.
 
 The Chisel testbench works well for simple tests and small numbers of simulation iterations. However, for larger test cases, the Chisel testbench quickly becomes more complicated and slower simply due to the inefficiency of the infrastructure. For these larger and more complex test cases, we recommend using the C++ emulator or Verilog test harnesses which run faster and can handle more rigorous test cases.
 
-[Prev (Instantiating Modules)](Instantiating Modules) [Next (Creating Your Own Project)](Creating Your Own Project)
+[Prev (Instantiating Modules)](instantiating-modules) [Next (Creating Your Own Project)](creating-your-own-project)
