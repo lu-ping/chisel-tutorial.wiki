@@ -348,4 +348,4 @@ Notice how it support size and width parameters n and w and how the address widt
 until your circuit passes the tests.
 
 
-[Prev (Chisel Installation)](chisel-installation) [Next (Creating Your Own Project)](Creating-Your-Own-Project) 
+[Prev (Creating Your Own Project)](Creating-Your-Own-Project) [Next (Scripting Hardware Generation)](scripting-hardware-generation)
