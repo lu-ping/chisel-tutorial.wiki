@@ -227,3 +227,5 @@ Edit `$TUT_DIR/src/main/scala/problems/Mul.scala` and run:
 ```
 
 until your circuit passes the tests.
+
+[Prev (Conditional Assignments and Memories)](conditional-assignments-and-memories)
