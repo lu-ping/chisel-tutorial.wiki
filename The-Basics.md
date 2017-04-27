@@ -493,3 +493,5 @@ Edit the `src/main/scala/problems/Accumulator.scala` source file and execute the
 %<IS THIS EVEN A GOOD IDEA BECAUSE THEY DON'T REALLY KNOW ANYTHING YET>
 %
 --->
+
+[Prev (Chisel Installation)](chisel-installation) [Next (Basic Types and Operations)](basic-types-and-operations)
