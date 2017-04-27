@@ -338,4 +338,4 @@ Some of the common casts that you may use are:
  - asSInt()
  - asBool()
 
-[Prev (The Basics)](The Basics)  [Next (Instantiating Modules)](Instantiating Modules)
+[Next (Chisel Installation)](Chisel Installation)
