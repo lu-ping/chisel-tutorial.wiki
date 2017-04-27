@@ -2,6 +2,10 @@
 - The Tutorial
   - [Chisel Installation](chisel-installation)
   - [The Basics](the-basics)
-  - [Basic Types and Operations][basic-types-and-operations]
+  - [Basic Types and Operations](basic-types-and-operations)
   - [Instantiating Modules](instantiating-modules)
   - [Writing Scala Testbenches](writing-scala-testbenches)
+  - [Creating Your Own Project](creating-your-own-project)
+  - [Conditional Assignments and Memories](conditional-assignments-and-memories)
+  - [Scripting Hardware Generation](scripting-hardware-generation)
+- [FAQ : Frequently Asked Questions](frequently-asked-questions)
