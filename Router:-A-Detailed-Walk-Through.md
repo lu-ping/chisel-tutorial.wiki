@@ -27,7 +27,9 @@ Line 3 specifies the package name the package name. Package names should reflect
   5  import chisel3._
   6  import chisel3.util.{DeqIO, EnqIO, log2Ceil}
 ```
-Imports tell the scala compiler to look for things that are not locally defined.  Line 5 imports the bulk of chisel3 functionality. It is a very good idea to always start by putting this line in. When using IDEs like IntelliJ will work better when this is done. There is an backward compatibility mode accessible by the alternate ```import Chisel._``` but this should be avoided. Not having line 5 is that IDEs will offer to automatically generate the imports, and they frequently choose the capital Chisel form which can lead to incompatibilities.  Line 6 imports some additional constructs from the chisel3.util package.  More on these later.
-  
+Imports tell the scala compiler to look for things that are not locally defined.  Line 5 imports the bulk of chisel3 functionality, the _ is, in this context, a wild card directing the compiler to have access to all public code in the chisel3 package. It is a very good idea to always start by putting this line in. IDEs such as IntelliJ will try to automatically import things and in this process will sometimes import the alternative ```import Chisel.<...>```.  Capital Chisel in an import enables a backward compatibility mode that will allow use of some deprecated constructs. **Important:** always use chisel3 instead of Chisel unless you have very specific reasons to use compatibility mode.  Line 6 imports some additional specific classes from the chisel3.util package. More on these later.
+
+### A Companion Object
+
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
