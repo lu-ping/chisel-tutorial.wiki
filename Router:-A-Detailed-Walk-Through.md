@@ -39,6 +39,9 @@ Imports tell the scala compiler to look for things that are not locally defined.
  13    val numberOfOutputs =  4
  14  }
 ```
-Here we are using a companion object ```Router``` as a place to define some useful constants for our project. Typicall in Object Oriented (OO) code, we define classes instantiate particular instance of the class. Scala adds a special kind of class declaration which can only 
+Here we are using a companion object ```Router``` as a place to define some useful constants for our project. A companion object is a _singleton_ that is automatically instantiated.  It's a good place to put constants.  In this example, a number of constants are declared, ```val addressWidth = 32```. ```val``` says that addressWidth cannot be changed, i.e. is a constant.  This constant can be referenced elsewhere as ```Router.addressWidth```.  The name Router can still be used as a class name, in addition to it's use as an object name, as it is on line 36.
+
+
+
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
