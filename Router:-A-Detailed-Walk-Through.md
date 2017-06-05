@@ -20,6 +20,6 @@ If you have gotten this far you probably already have understand the organizatio
   4
 ```
 Line 1 ```//``` is a comment prefix, this comment is just advising users to read the accompanying license file.  
-Line 3 specifies the package name the package name. The testers
+Line 3 specifies the package name the package name. Package names should reflect the directory hierarchy of the containing files.  See [Scala: Things you should know](https://github.com/ucb-bar/chisel3/wiki/Scala-Things-You-Should-Know/_edit#packages)
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
