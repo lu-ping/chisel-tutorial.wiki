@@ -30,6 +30,15 @@ Line 3 specifies the package name the package name. Package names should reflect
 Imports tell the scala compiler to look for things that are not locally defined.  Line 5 imports the bulk of chisel3 functionality, the _ is, in this context, a wild card directing the compiler to have access to all public code in the chisel3 package. It is a very good idea to always start by putting this line in. IDEs such as IntelliJ will try to automatically import things and in this process will sometimes import the alternative ```import Chisel.<...>```.  Capital Chisel in an import enables a backward compatibility mode that will allow use of some deprecated constructs. **Important:** always use chisel3 instead of Chisel unless you have very specific reasons to use compatibility mode.  Line 6 imports some additional specific classes from the chisel3.util package. More on these later.
 
 ### A Companion Object
-
+```scala
+  8  object Router {
+  9    val addressWidth    = 32
+ 10    val dataWidth       = 64
+ 11    val headerWidth     =  8
+ 12    val routeTableSize  = 15
+ 13    val numberOfOutputs =  4
+ 14  }
+```
+Here we are using a companion object ```Router``` as a place to define some useful constants for our project. Typicall in Object Oriented (OO) code, we define classes instantiate particular instance of the class. Scala adds a special kind of class declaration which can only 
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
