@@ -41,7 +41,13 @@ Imports tell the scala compiler to look for things that are not locally defined.
 ```
 Here we are using a companion object ```Router``` as a place to define some useful constants for our project. A companion object is a _singleton_ that is automatically instantiated.  It's a good place to put constants.  In this example, a number of constants are declared, ```val addressWidth = 32```. ```val``` says that addressWidth cannot be changed, i.e. is a constant.  This constant can be referenced elsewhere as ```Router.addressWidth```.  The name Router can still be used as a class name, in addition to it's use as an object name, as it is on line 36.
 
-
+### Finally, Some Chisel, a Bundle
+```scala
+ 16  class ReadCmd extends Bundle {
+ 17    val addr = UInt(Router.addressWidth.W)
+ 18  }
+```
+At last we have some actual Chisel (as opposed to scala).  Here, we define a scala class ReadCmd
 
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
