@@ -12,7 +12,7 @@ If you have gotten this far you probably already have understand the organizatio
 1. src/main/scala/examples/Router.scala
 2. src/test/scala/examples/RouterTests.scala
 
-#### The top
+#### The containing package
 ```scala
   1  // See LICENSE for license details.
   2
@@ -20,6 +20,14 @@ If you have gotten this far you probably already have understand the organizatio
   4
 ```
 Line 1 ```//``` is a comment prefix, this comment is just advising users to read the accompanying license file.  
-Line 3 specifies the package name the package name. Package names should reflect the directory hierarchy of the containing files.  See [Scala: Things you should know](https://github.com/ucb-bar/chisel3/wiki/Scala-Things-You-Should-Know/_edit#packages)
+Line 3 specifies the package name the package name. Package names should reflect the directory hierarchy of the containing files.  See [Scala: Things you should know](https://github.com/ucb-bar/chisel3/wiki/Scala-Things-You-Should-Know/#packages)
+
+#### Imports
+```scala
+  5  import chisel3._
+  6  import chisel3.util.{DeqIO, EnqIO, log2Ceil}
+```
+Imports tell the scala compiler to look for things that are not locally defined.  Line 5 imports the bulk of chisel3 functionality. It is a very good idea to always start by putting this line in. When using IDEs like IntelliJ will work better when this is done. There is an backward compatibility mode accessible by the alternate ```import Chisel._``` but this should be avoided. Not having line 5 is that IDEs will offer to automatically generate the imports, and they frequently choose the capital Chisel form which can lead to incompatibilities.  Line 6 imports some additional constructs from the chisel3.util package.  More on these later.
+  
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
