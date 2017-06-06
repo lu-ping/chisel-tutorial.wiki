@@ -64,5 +64,23 @@ Let's break it down.
     * **UInt** takes a width parameter.  For historical and practical reasons this parameter is not an integer but must be a **Width**.
     * The notation ```Router.addressWidth.W``` takes an integer value **Router.addressWidth**, and uses the **.W** as a shorthand conversion of the Int type to a Chisel **Width** type.
 
+### Some more data bundles
+```scala
+ 20  class WriteCmd extends ReadCmd {
+ 21    val data = UInt(Router.addressWidth.W)
+ 22  }
+ 23
+ 24  class Packet extends Bundle {
+ 25    val header = UInt(Router.headerWidth.W)
+ 26    val body   = UInt(Router.dataWidth.W)
+ 27  }
+```
+These follow straightforwardly from the ReadCmd above.  Packet has two Chisel elements.
+
+### RouterIO
+```scala
+
+```
+Before we get started here it might b
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
