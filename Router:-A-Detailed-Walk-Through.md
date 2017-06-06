@@ -51,13 +51,18 @@ Before we get started here it might be a good idea to take a quick peek at [A si
  17    val addr = UInt(Router.addressWidth.W)
  18  }
 ```
-At last we have some actual Chisel (as opposed to scala).  Here, we define a scala class ReadCmd
+At last we have some actual Chisel (as opposed to Scala).  Here, we define a Scala class **ReadCmd**
 Let's break it down.  
-* ```class ReadCmd``` begins the definition of ReadCmd.
-* ```extends Bundle``` says this class is a subclass of Bundle or that ReadCmd _inherits_ the properties of Bundle. 
-  * Bundle is defined in the Chisel library and is used to create a collection of hardware elements.  
-  * One of the primary uses of Bundles is to define IO ports. 
-* The braces following Bundle contain the software components of the class.  In this case the ReadCmd bundle contains variable `addr` which is assigned a new instance of UInt.  UInt
+* ```class ReadCmd``` begins the definition of **ReadCmd**.
+* ```extends Bundle``` says this class is a subclass of **Bundle** or that **ReadCmd** _inherits_ the properties of **Bundle**. 
+  * **Bundle** is defined in the Chisel library and is used to create a collection of hardware elements.  
+  * One of the primary uses of bundles is to define **IO** ports. 
+* The braces following Bundle contain the software components of the class. In this case only one line  
+  * ```val addr = UInt(Router.addressWidth.W)``` a member variable addr is created
+  * addr is a reference to a UInt, this where some magic begins. 
+    * A **UInt** is a hardware type representing an unsigned integer. 
+    * **UInt** takes a width parameter.  For historical and practical reasons this parameter is not an integer but must be a **Width**.
+    * The notation ```Router.addressWidth.W``` takes an integer value **Router.addressWidth**, and uses the **.W** as a shorthand conversion of the Int type to a Chisel **Width** type.
 
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
