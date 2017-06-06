@@ -79,21 +79,42 @@ These follow straightforwardly from the ReadCmd above.  Packet has two Chisel el
 
 ### RouterIO
 ```scala
-30  /**
- 31    * The router circuit IO
- 32    * It routes a packet placed on it's input to one of n output ports
- 33    *
- 34    * @param n is number of fanned outputs for the routed packet
- 35    */
- 36  class RouterIO(n: Int) extends Bundle {
- 37  //  override def cloneType           = new RouterIO(n).asInstanceOf[this.type]
- 38    val read_routing_table_request   = DeqIO(new ReadCmd())
- 39    val read_routing_table_response  = EnqIO(UInt(Router.addressWidth.W))
- 40    val load_routing_table_request   = DeqIO(new WriteCmd())
- 41    val in                           = DeqIO(new Packet())
- 42    val outs                         = Vec(n, EnqIO(new Packet()))
- 43  }
+ 30    * The router circuit IO
+ 31    * It routes a packet placed on it's input to one of n output ports
+ 32    *
+ 33    * @param n is number of fanned outputs for the routed packet
+ 34    */
+ 35  class RouterIO(n: Int) extends Bundle {
+ 36    val read_routing_table_request   = DeqIO(new ReadCmd())
+ 37    val read_routing_table_response  = EnqIO(UInt(Router.addressWidth.W))
+ 38    val load_routing_table_request   = DeqIO(new WriteCmd())
+ 39    val in                           = DeqIO(new Packet())
+ 40    val outs                         = Vec(n, EnqIO(new Packet()))
+ 41  }
 ```
-Ok, things are getting a bit more interesting.  First of all we saw a comment -- it's about time, but we are trying to keep things succinct here---.  The RouterIO is a definition of the IO ports of our Router Module.  
+Ok, things are getting a bit more interesting.  First of all we saw a comment -- it's about time, but we are trying to keep things succinct here---.  The **RouterIO** is a definition of the **IO** ports of our **Router** Module. Here we go
+* ```class RouterIO(n: Int) extends Bundle {``` This class has a parameter **n**, that according to the comments is the number of fanned outpus.  Perhaps in a more perfect world, one with perfect automatic variable name completion, **n** would have been named **numberOfFannedOutputs**.  **n** will be used in the Bundle to create the desired outputs
+* ```val read_routing_table_request   = DeqIO(new ReadCmd())``` there are a number of things going on here.
+  * We are now using the ReadCmd discussed earlier, we are creating an instance of it using the Scala new keyword
+  * More interestingly we have wrapped the ```new ReadCmd()``` in a DeqIO. 
+    * The DeqIO adds Ready/Valid flow control or decoupled behavior
+    * The flow control will be used to by the Router module to dequeue read requests from the outside world.
+    * DeqIO adds to read_routing_table_request:
+      * valid as Bool input port, ready as Bool output port
+        * Bool is a basic Chisel type that can only take on literal values true.B or false.B values
+        * true.B being shorthand for Bool(true) and false.B shorthand for Bool(false)
+      * a deq() method that will return the incoming ReadCmd
+      * a nodeq() method that will assert false on ready
+* ```val read_routing_table_response  = EnqIO(UInt(Router.addressWidth.W))``` here we see EnqIO that like DeqIO
+  * Adds ready and valid to a UInt port, but with the directionality reversed.
+  * an enq() method that places a UInt on the port
+  * a noenq() method that false on valid
+* ```val load_routing_table_request   = DeqIO(new WriteCmd())``` provides the ports for decoupled load_routing_table ports
+* ```val in = DeqIO(new Packet())``` defines a decoupled port for reading packets to be routed.
+* ```val outs = Vec(n, EnqIO(new Packet()))``` defines the outputs that incoming packets will be routed to.
+  * Vec is a Chisel aggregate that allows for a collection of identically typed elements.
+    * we use the n parameter of RouterIO to create the proper number of output ports.
+    * each element of is a enqueue decoupled port with a packet, ready and valid ports.
+
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
