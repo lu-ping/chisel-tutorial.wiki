@@ -79,8 +79,21 @@ These follow straightforwardly from the ReadCmd above.  Packet has two Chisel el
 
 ### RouterIO
 ```scala
-
+30  /**
+ 31    * The router circuit IO
+ 32    * It routes a packet placed on it's input to one of n output ports
+ 33    *
+ 34    * @param n is number of fanned outputs for the routed packet
+ 35    */
+ 36  class RouterIO(n: Int) extends Bundle {
+ 37  //  override def cloneType           = new RouterIO(n).asInstanceOf[this.type]
+ 38    val read_routing_table_request   = DeqIO(new ReadCmd())
+ 39    val read_routing_table_response  = EnqIO(UInt(Router.addressWidth.W))
+ 40    val load_routing_table_request   = DeqIO(new WriteCmd())
+ 41    val in                           = DeqIO(new Packet())
+ 42    val outs                         = Vec(n, EnqIO(new Packet()))
+ 43  }
 ```
-Before we get started here it might b
+Ok, things are getting a bit more interesting.  First of all we saw a comment -- it's about time, but we are trying to keep things succinct here---.  The RouterIO is a definition of the IO ports of our Router Module.  
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
