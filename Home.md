@@ -8,5 +8,5 @@ Welcome to the chisel-tutorial wiki!
    - [Creating Your Own Project](Creating-Your-Own-Project)
    - [Conditional Assignments and Memories](Conditional-Assignments-and-Memories)
    - [Scripting Hardware Generation](Scripting-Hardware-Generation)
- - [Router: A Detailed Walk Through](Router:-A-Detailed-Walk-Through)
+ - [Router: A Detailed Walk Through](Router-A-Detailed-Walk-Through)
  - [FAQ : Frequently asked questions](frequently-asked-questions)
