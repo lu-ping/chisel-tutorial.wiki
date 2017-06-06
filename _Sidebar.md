@@ -8,4 +8,5 @@
   - [Creating Your Own Project](creating-your-own-project)
   - [Conditional Assignments and Memories](conditional-assignments-and-memories)
   - [Scripting Hardware Generation](scripting-hardware-generation)
+- [Router: A Detailed Walk Through](Router-A-Detailed-Walk-Through)
 - [FAQ : Frequently Asked Questions](frequently-asked-questions)
