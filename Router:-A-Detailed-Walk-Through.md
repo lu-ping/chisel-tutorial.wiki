@@ -41,13 +41,23 @@ Imports tell the scala compiler to look for things that are not locally defined.
 ```
 Here we are using a companion object ```Router``` as a place to define some useful constants for our project. A companion object is a _singleton_ that is automatically instantiated.  It's a good place to put constants.  In this example, a number of constants are declared, ```val addressWidth = 32```. ```val``` says that addressWidth cannot be changed, i.e. is a constant.  This constant can be referenced elsewhere as ```Router.addressWidth```.  The name Router can still be used as a class name, in addition to it's use as an object name, as it is on line 36.
 
+>We will use the common term _variable_ for symbols defined by both _val_ and _var_ even though those defined by val cannot change. 
+
 ### Finally, Some Chisel, a Bundle
+Before we get started here it might be a good idea to take a quick peek at [A simple class example](https://github.com/ucb-bar/chisel3/wiki/Scala-Things-You-Should-Know#a-simple-class-example)
+
 ```scala
  16  class ReadCmd extends Bundle {
  17    val addr = UInt(Router.addressWidth.W)
  18  }
 ```
 At last we have some actual Chisel (as opposed to scala).  Here, we define a scala class ReadCmd
+Let's break it down.  
+* ```class ReadCmd``` begins the definition of ReadCmd.
+* ```extends Bundle``` says this class is a subclass of Bundle or that ReadCmd _inherits_ the properties of Bundle. 
+  * Bundle is defined in the Chisel library and is used to create a collection of hardware elements.  
+  * One of the primary uses of Bundles is to define IO ports. 
+* The braces following Bundle contain the software components of the class.  In this case the ReadCmd bundle contains variable `addr` which is assigned a new instance of UInt.  UInt
 
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
