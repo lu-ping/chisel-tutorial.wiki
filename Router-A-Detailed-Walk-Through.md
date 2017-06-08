@@ -77,7 +77,7 @@ Let's break it down.
  26    val body   = UInt(Router.dataWidth.W)
  27  }
 ```
-These follow straightforwardly from the ReadCmd above.  Packet has two Chisel elements.
+These follow straightforwardly from the **ReadCmd** above. Note: The **WriteCmd** Bundle extends the **ReadCmd** **Bundle** which means it inherits the properties of **Bundle** and **ReadCmd**.  The **WriteCmd** ends up with two data fields, data and addr. **Packet** has two Chisel elements.
 
 ### RouterIO
 ```scala
