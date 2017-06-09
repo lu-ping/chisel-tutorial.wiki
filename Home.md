@@ -11,5 +11,6 @@ Welcome to the chisel-tutorial wiki!
  - Reading Chisel
    - [How to Read a Chisel Program: The Router Circuit](How-to-Read-the-Router-Example)
    - [How to Read a Chisel Program: The Router Circuit, Continued](How-to-Read-the-Router-Example-Continued)
+   - [How to Read a Chisel Program: The Router Tester](How-to-Read-the-Router-Tester)
  - [Router: A Detailed Walk Through](Router-A-Detailed-Walk-Through)
  - [FAQ : Frequently asked questions](frequently-asked-questions)
