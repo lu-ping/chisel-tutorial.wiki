@@ -119,6 +119,3 @@ Ok, things are getting a bit more interesting.  First of all we saw a comment, i
     * each element of is a enqueue decoupled port with a packet, ready and valid ports.
 
 [How to Read the Router Example Continued](How-to-Read-the-Router-Example-Continued)
-
-### Add more features
-The router as it stands now does not check that its input are valid. It's possible   
