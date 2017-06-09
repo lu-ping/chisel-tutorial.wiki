@@ -118,7 +118,7 @@ Ok, things are getting a bit more interesting.  First of all we saw a comment, i
     * we use the **n** parameter of **RouterIO** to create the proper number of output ports.
     * each element of is a enqueue decoupled port with a packet, ready and valid ports.
 
-[Router A Detailed Walk Through Page 2](Router-A-Detailed-Walk-Through-page-2)
+[How to Read the Router Example Continued](How-to-Read-the-Router-Example-Continued)
 
 ### Add more features
 The router as it stands now does not check that its input are valid. It's possible   
