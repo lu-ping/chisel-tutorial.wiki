@@ -458,7 +458,7 @@ you need to will need to complete is indicated in the file. The
 solutions to each of these exercises can be found in the
 `$TUT_DIR/src/main/scala/solutions/` folder.
 
-The first tutorial problem is to write write a sequential circuit that sums `in` values. 
+The first tutorial problem is to write a sequential circuit that sums `in` values. 
 You can find the template in `$TUT_DIR/src/main/scala/problems/Accumulator.scala` including a stubbed out version of the circuit:
 ```scala
 class Accumulator extends Module {
