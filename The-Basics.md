@@ -390,7 +390,8 @@ Notice that it is not necessary to specify an `.otherwise` condition as Chisel w
 
 Chisel allows you to specify a synchronous reset to a certain value by specifying an additional parameter when you first declare them.
 In our shift register, let's add a reset capability that resets all the register values to zero synchronously.
-To do this we need to provide our register declarations a little more information using the `init` parameter with what value we want on a synchronous reset:
+To do this we need to provide our register declarations a little more information using the `init` parameter,
+or using the specialized constructor  `RegInit`, with what value we want on a synchronous reset:
 
 ```scala
 class ShiftRegister extends Module {
