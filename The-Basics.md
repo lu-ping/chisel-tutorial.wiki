@@ -287,7 +287,7 @@ In this section we explore how to instantiate registers in Chisel by constructin
 In Chisel, when you instantiate a register there are several ways to specify the connection of the input to a register.
 As shown in the GCD example, you can "declare" the register and assign what it's input is connected to in a `when...` block or you can simply pass the value that the register is clocking as a parameter to the register.
 
-If you choose to pass a next value to the register on construction using the `next` named parameter, it will clock the new value every cycle unconditionally:
+If you choose to pass a next value to the register on construction using the `next` named parameter, or the specialized register constructor `RegNext`, it will clock the new value every cycle unconditionally:
 
 ```scala
 // Clock the new register value on every cycle
