@@ -81,7 +81,7 @@ After the import declarations you will see the Scala class definition for the Ch
 You can think of this as almost the same thing as a module declaration in Verilog.
 
 Next we see the I/O specification for this component in the `val io = IO(new Bundle{...})` definition.
-You will notice that the bundle takes several arguments as part of its construction, each with a specified type (UInt, Bool, etc.), a direction (either INPUT or OUTPUT), and a bit width.
+You will notice that the bundle takes several arguments as part of its construction, each with a specified type (UInt, Bool, etc.), a bit width, and wrapped into a direction (either Input or Output).
 If a bit width is not specified, Chisel will infer the appropriate bit width for you (in this case default to 1).
 The `io` Bundle is essentially a constructor for the component interface.
 
