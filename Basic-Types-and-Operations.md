@@ -29,7 +29,7 @@ class FullAdder extends Module {
 ```
 In this example we make sure to use the *:=* reassignment for the *io.sum* and *io.cout* output values because we only know what their values are later in the code and not at the time of construction of the *io* Bundle. All other values in this example use the *=* assignment operator since they need to be created. 
 
-In general, the rule of thumb is to use the reassignment operator *:=* if the value already has been assigned by the *=* operator, otherwise the *=* operator should be used. Note that if you do not use the *=* or *:=* operators correctly you will get an error when you try and compile your design.
+In general, the rule of thumb is to use the reassignment operator *:=* if the value already has been assigned by the *=* operator, otherwise the *=* operator should be used. Note that if you do not use the *=* or *:=* operators correctly you will get an error when you try to compile your design.
 
 ### The Chisel UInt Class
 
