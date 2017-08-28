@@ -458,7 +458,7 @@ This will generate slightly different looking Verilog source code but will still
 The following exercises can be found in your
 `$TUT_DIR/src/main/scala/problems/` folder. You will find that some parts of
 the tutorial files have been completed for you and the section that
-you need to will need to complete is indicated in the file. The
+you need to complete is indicated in the file. The
 solutions to each of these exercises can be found in the
 `$TUT_DIR/src/main/scala/solutions/` folder.
 
