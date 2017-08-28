@@ -93,7 +93,11 @@ val x = Reg(UInt()) // declares x as UInt register
 val y = Reg(UInt()) // declares y as UInt register
 ```
 
-The `when` statement tells Chisel to perform the operation on a positive clock edge if the condition is true, treating the left hand assignments as synchronous.
+The `when` statement tells Chisel to perform the operation when the condition is true.
+In hardware this is basically a multiplexer selecting the values in the `when` block
+when the condition is true, otherwise selecting the default assignment or keep a register value.
+With an register on the left hand side of the expression, the assignment is executed
+on a positive clock edge if the condition is true.
 This is similar to how Verilog uses `always @ (posedge clk)` to specify synchronous logic.
 
 Finally we see the output assignments for the computation for `io.z` and `io.v`.
