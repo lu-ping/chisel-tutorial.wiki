@@ -135,7 +135,8 @@ class ByteSelector extends Module {
   } .otherwise {
     io.out := io.in(31,24)
   }
-}```
+}
+```
 
 ### Bit Concatenation}
 
