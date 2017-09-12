@@ -232,10 +232,10 @@ Consider the following example where we multiply two 16 bit numbers *A* and *B* 
 //A 4-bit adder with carry in and carry out
 class HiLoMultiplier() extends Module {
   val io = IO(new Bundle {
-    val A  = UInt(INPUT, 16)
-    val B  = UInt(INPUT, 16)
-    val Hi = UInt(OUTPUT, 16)
-    val Lo = UInt(OUTPUT, 16)
+    val A  = Input(UInt(16.W))
+    val B  = Input(UInt(16.W))
+    val Hi = Output(UInt(16.W))
+    val Lo = Output(UInt(16.W))
   })
   val mult = io.A * io.B
   io.Lo := mult(15, 0)
