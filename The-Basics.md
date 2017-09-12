@@ -402,13 +402,13 @@ class ShiftRegister extends Module {
   val io = IO(new Bundle {
     val in     = Input(UInt(1.W))
     val enable = Input(Bool())
-    val out    = Output(UInt(1.W)
+    val out    = Output(UInt(1.W))
   })
   // Register reset to zero
-  val r0 = RegInit(0.UInt(1.W))
-  val r1 = RegInit(0.UInt(1.W))
-  val r2 = RegInit(0.UInt(1.W))
-  val r3 = RegInit(0.UInt(1.W))
+  val r0 = RegInit(0.U(1.W))
+  val r1 = RegInit(0.U(1.W))
+  val r2 = RegInit(0.U(1.W))
+  val r3 = RegInit(0.U(1.W))
   when (io.enable) {
     r0 := io.in
     r1 := r0

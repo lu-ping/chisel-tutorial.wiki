@@ -91,24 +91,24 @@ The Chisel code for the module would look like:
 
  
 ```scala
-class MemorySearch extends Module { 
-  val io = IO(new Bundle { 
+class MemorySearch extends Module {
+  val io = IO(new Bundle {
     val target  = Input(UInt(4.W))
     val address = Output(UInt(3.W))
-    val en      = Input(Bool()) 
-    val done    = Output(Bool()) 
+    val en      = Input(Bool())
+    val done    = Output(Bool())
   })
-  val index  = RegInit(0.U(3.W)) 
-  val list   = Vec(0.U, 4.U, 15.U, 14.U, 2.U, 5.U, 13.U) 
-  val memVal = list(index) 
- 
+  val index  = RegInit(0.U(3.W))
+  val list   = Vec(0.U, 4.U, 15.U, 14.U, 2.U, 5.U, 13.U)
+  val memVal = list(index)
+
   val done = (memVal === io.target) || (index === 7.U)
- 
-  unless (done) { 
-    index := index + 1.U 
-  } 
-  io.done    := done 
-  io.address := index 
+
+  unless (done) {
+    index := index + 1.U
+  }
+  io.done    := done
+  io.address := index
 }
 ```
 
@@ -122,23 +122,23 @@ For example, the following Chisel code show how to implement a basic arithmetic 
 In this example, we check the opcode to determine which operation to perform and conditionally assign the output.
 
 ```scala
-class BasicALU extends Module { 
-  val io = IO(new Bundle { 
+class BasicALU extends Module {
+  val io = IO(new Bundle {
     val a      = Input(UInt(4.W))
     val b      = Input(UInt(4.W))
     val opcode = Input(UInt(2.W))
     val output = Output(UInt(4.W))
   })
-  io.output := 0.U 
-  when (io.opcode === 0.U) { 
-    io.output := io.a + io.b   // ADD 
-  } .elsewhen (io.opcode === 1.U) { 
-    io.output := io.b - io.b   // SUB 
-  } .elsewhen (io.opcode === 2.U) { 
-    io.output := io.a        // PASS A 
-  } .otherwise { 
-    io.output := io.b          // PASS B 
-  } 
+  io.output := 0.U
+  when (io.opcode === 0.U) {
+    io.output := io.a + io.b   // ADD
+  } .elsewhen (io.opcode === 1.U) {
+    io.output := io.b - io.b   // SUB
+  } .elsewhen (io.opcode === 2.U) {
+    io.output := io.a        // PASS A
+  } .otherwise {
+    io.output := io.b          // PASS B
+  }
 }
 ```
  
@@ -199,7 +199,7 @@ Likewise, if we wanted a synchronous read 128 entry memory of 32 bit UInt types,
 
 ```scala
 val seqMem = 
-  SeqMem(128, UInt(32.W))
+  SyncReadMem(128, UInt(32.W))
 ```
 
 ### Adding Write Ports
@@ -220,6 +220,9 @@ If we wanted to write a 32 bit value dataIn to the memory at location writeAddr 
 ```scala
 ... 
 val myMem = Mem(128, UInt(32.W)) 
+val wen = io.writeEnable
+val writeAddr = io.waddr
+val dataIn = io.wdata
 when (wen) { 
   myMem(writeAddr) := dataIn 
 } 
@@ -249,12 +252,15 @@ For instance, if you wanted a 128 entry memory of 32 bit UInt values with two as
 ```scala
 ... 
 val myMem = Mem(128, UInt(32.W)) 
-val read_port1 = UInt(32.W) 
-val read_port2 = UInt(32.W) 
-when (re) { 
-  read_port1 := myMem(raddr1) 
-  read_port2 := myMem(raddr2) 
-} 
+val raddr1 = io.raddr
+val raddr2 = io.raddr + 4.U
+val re = io.readEnable
+val read_port1 = UInt(32.W)
+val read_port2 = UInt(32.W)
+when (re) {
+  read_port1 := myMem(raddr1)
+  read_port2 := myMem(raddr2)
+}
 ...
 ```
  
@@ -267,8 +273,8 @@ The general structure for the definition of a synchronous read port is as follow
 
 ```scala
 ... 
-val myMem = 
-  SeqMem(128, UInt(32.W)) 
+val myMem = SyncReadMem(128, UInt(32.W)) 
+val raddr = io.raddr
 val read_port = Reg(UInt(32.W)) 
 when (re) { 
   read_port := myMem(raddr) 
@@ -284,35 +290,35 @@ Furthermore, an enable signal en disables pushing or popping if not asserted.
 Finally, the stack should always output the top value of the stack.
 
 ```scala
-class Stack(size: Int) extends Module { 
-  val io = IO(new Bundle { 
+class Stack(size: Int) extends Module {
+  val io = IO(new Bundle {
     val dataIn  = Input(UInt(32.W))
     val dataOut = Output(UInt(32.W))
-    val push    = Input(Bool()) 
-    val pop     = Input(Bool()) 
-    val en      = Input(Bool()) 
+    val push    = Input(Bool())
+    val pop     = Input(Bool())
+    val en      = Input(Bool())
   })
- 
-  // declare the memory for the stack 
-  val stack_mem = Mem(size, UInt(32.W)) 
-  val sp = Reg(init = 0.U(log2Up(size).W)) 
-  val dataOut = Reg(init = 0.U(32.W)) 
- 
-  // Push condition - make sure stack isn't full 
-  when(io.en && io.push && (sp != (size-1).U)) { 
-    stack_mem(sp + 1.U) := io.dataIn 
-    sp := sp + 1.U 
-  } 
-  // Pop condition - make sure the stack isn't empty 
-  .elsewhen(io.en && io.pop && (sp > 0.U)) { 
-    sp := sp - 1.U 
-  } 
- 
-  when(io.en) { 
-    dataOut := stack_mem(sp) 
-  } 
- 
-  io.dataOut := dataOut 
+
+  // declare the memory for the stack
+  val stack_mem = Mem(size, UInt(32.W))
+  val sp = RegInit(0.U(log2Ceil(size).W))
+  val dataOut = RegInit(0.U(32.W))
+
+  // Push condition - make sure stack isn't full
+  when(io.en && io.push && (sp != (size-1).U)) {
+    stack_mem(sp + 1.U) := io.dataIn
+    sp := sp + 1.U
+  }
+    // Pop condition - make sure the stack isn't empty
+    .elsewhen(io.en && io.pop && (sp > 0.U)) {
+    sp := sp - 1.U
+  }
+
+  when(io.en) {
+    dataOut := stack_mem(sp)
+  }
+
+  io.dataOut := dataOut
 }
 ```
  
@@ -323,20 +329,20 @@ This takes the base 2 logarithm of size and rounds up.
 In this assignment, write a memory module that supports loading elements and searching based on the following template:
 
 ```scala
-class DynamicMemorySearch(val n: Int, val w: Int) extends Module { 
-  val io = IO(new Bundle { 
-    val isWr   = Input(Bool()) 
-    val wrAddr = Input(UInt(log2Up(n).W))
+class DynamicMemorySearch(val n: Int, val w: Int) extends Module {
+  val io = IO(new Bundle {
+    val isWr   = Input(Bool())
+    val wrAddr = Input(UInt(log2Ceil(n).W))
     val data   = Input(UInt(w.W))
-    val en     = Input(Bool()) 
-    val target = Output(UInt(log2Up(n).W))
+    val en     = Input(Bool())
+    val target = Output(UInt(log2Ceil(n).W))
     val done   = Output(Bool())
   })
-  val index  = RegInit(0.U(log2Up(n).W))
-  val memVal = 0.U 
-  /// fill in here 
+  val index  = RegInit(0.U(log2Ceil(n).W))
+  val memVal = 0.U
+  /// fill in here
   io.done   := false.B
-  io.target := index 
+  io.target := index
 }
 ```
  
