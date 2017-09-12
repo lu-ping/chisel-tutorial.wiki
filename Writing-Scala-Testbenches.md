@@ -15,7 +15,7 @@ class ByteSelector extends Module {
     val offset = Input(UInt(2.W))
     val out    = Output(UInt(8.W))
   })
-  io.out := 0.U
+  io.out := 0.U(8.W)
   when (io.offset === 0.U) {
     io.out := io.in(7,0)
   } .elsewhen (io.offset === 1.U) {
@@ -24,7 +24,7 @@ class ByteSelector extends Module {
     io.out := io.in(23,16)
   } .otherwise {
     io.out := io.in(31,24)
-  }    
+  }
 }
 
 class ByteSelectorTests(c: ByteSelector) 

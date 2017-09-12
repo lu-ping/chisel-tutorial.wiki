@@ -44,7 +44,7 @@ class Adder4 extends Module {
   Adder3.io.a   := io.A(3)
   Adder3.io.b   := io.B(3)
   Adder3.io.cin := Adder2.io.cout
-  io.Sum  := Cat(Adder3.io.sum, s2).toUInt()
+  io.Sum  := Cat(Adder3.io.sum, s2).asUInt()
   io.Cout := Adder3.io.cout
 }
 ```
@@ -112,7 +112,8 @@ class VecShiftRegisterSimple extends Module {
     val in  = Input(UInt(8.W))
     val out = Output(UInt(8.W))
   })
-  val delays = Reg(Vec(Seq.fill(4){ UInt(8.W) }))
+  val initValues = Seq.fill(4) { 0.U(8.W) }
+  val delays = RegInit(Vec(initValues))
   ...
   io.out := 0.U
 }
@@ -129,7 +130,6 @@ In order to do this, we add a parameter in the Module declaration to our Chisel 
 For a carry ripple adder, we would like to parametrize the width to some integer value `n` as shown in the following example:
 
 ```scala
-
 // A n-bit adder with carry in and carry out
 class Adder(n: Int) extends Module {
   val io = IO(new Bundle {
@@ -143,30 +143,28 @@ class Adder(n: Int) extends Module {
   val FAs = Vec(Seq.fill(n){ Module(new FullAdder()).io })
 
   // define carry and sum wires
-  val carry = Vec(Seq.fill(n+1){ UInt(1.W) })
-  val sum   = Vec(Seq.fill(n){ Bool() } )
+  val carry = Wire(Vec(n+1, UInt(1.W)))
+  val sum   = Wire(Vec(n, Bool()))
 
   // first carry is the top level carry in
   carry(0) := io.Cin
 
   // wire up the ports of the full adders
   for(i <- 0 until n) {
-     FAs(i).a   := io.A(i)
-     FAs(i).b   := io.B(i)
-     FAs(i).cin := carry(i)
-     carry(i+1) := FAs(i).cout
-     sum(i)     := FAs(i).sum.toBool()
+    FAs(i).a   := io.A(i)
+    FAs(i).b   := io.B(i)
+    FAs(i).cin := carry(i)
+    carry(i+1) := FAs(i).cout
+    sum(i)     := FAs(i).sum.toBool()
   }
-  io.Sum  := sum.toBits().toUInt()
+  io.Sum  := sum.asUInt()
   io.Cout := carry(n)
 }
-
 ```
 
 Note that in this example, we keep track of the sum output in a `Vec` of `Bool`s.
 This is because Chisel does not support bit assignment directly.
 Thus in order to get the n-bit wide `sum` in the above example, we use an n-bit wide `Vec` of `Bool`s and then cast it to a UInt().
-Note that it must first be casted to the `Bits()` type before casting it to `UInt()`.
 
 You will notice that modules are instantiated in a Vec class which allows us to iterate through each module when assigning the ports connections to each `FullAdder`.
 This is similar to the generate statement in Verilog.
@@ -239,7 +237,7 @@ class Adder(val w: Int) extends Module {
   val io = IO(new Bundle {
     val in0 = Input(UInt(1.W))
     val in1 = Input(UInt(1.W))
-    val out = Input(UInt(1.W))
+    val out = Output(UInt(1.W))
   })
   ...
   io.out := 0.U
