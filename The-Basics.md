@@ -368,15 +368,15 @@ The new shift register now looks like:
 ```scala
 class ShiftRegister extends Module {
   val io = IO(new Bundle {
-    val in     = UInt(INPUT, 1)
-    val enable = Bool(INPUT)
-    val out    = UInt(OUTPUT, 1)
+    val in     = Input(UInt(1.W))
+    val enable = Input(Bool())
+    val out    = Output(UInt(1.W))
   })
 
-  val r0 = Reg(UInt())
-  val r1 = Reg(UInt())
-  val r2 = Reg(UInt())
-  val r3 = Reg(UInt())
+  val r0 = Reg(UInt(1.W))
+  val r1 = Reg(UInt(1.W))
+  val r2 = Reg(UInt(1.W))
+  val r3 = Reg(UInt(1.W))
 
   when (io.enable) {
     r0 := io.in
@@ -402,7 +402,7 @@ class ShiftRegister extends Module {
   val io = IO(new Bundle {
     val in     = Input(UInt(1.W))
     val enable = Input(Bool())
-    val out    = UInt(OUTPUT, 1)
+    val out    = Output(UInt(1.W)
   })
   // Register reset to zero
   val r0 = RegInit(0.UInt(1.W))
@@ -430,12 +430,12 @@ class ShiftRegister extends Module {
   val io = IO(new Bundle {
     val in     = Input(UInt(1.W))
     val enable = Input(Bool())
-    val out    = UInt(OUTPUT, 1)
+    val out    = Output(UInt(1.W))
   })
-  val r0 = Reg(UInt())
-  val r1 = Reg(UInt())
-  val r2 = Reg(UInt())
-  val r3 = Reg(UInt())
+  val r0 = Reg(UInt(1.W))
+  val r1 = Reg(UInt(1.W))
+  val r2 = Reg(UInt(1.W))
+  val r3 = Reg(UInt(1.W))
   when(reset) {
     r0 := 0.U
     r1 := 0.U
