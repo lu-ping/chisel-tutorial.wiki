@@ -66,7 +66,7 @@ class BasicALU extends Module {
     io.out := io.a - io.b //subtract B from A
   } .elsewhen (io.opcode === 8.U) {
     io.out := io.a < io.b //set on A less than B
-  } .otherwise { 
+  } .otherwise {
     io.out :=  (io.a === io.b).asUInt() //set on A equal to B
   }
 }
@@ -125,8 +125,8 @@ class ByteSelector extends Module {
     val offset = Input(UInt(2.W))
     val out    = Output(UInt(8.W))
   })
-  io.out := 0.UInt(8.W)
-  when (io.offset === 0.UInt(2.W)) {
+  io.out := 0.U(8.W)
+  when (io.offset === 0.U(2.W)) {
     io.out := io.in(7,0)
   } .elsewhen (io.offset === 1.U) {
     io.out := io.in(15,8)
@@ -196,9 +196,8 @@ class HiLoMultiplier() extends Module {
   })
   val mult = io.A * io.B
   io.Lo := mult(15, 0)
-  io.Hi := mult(31, 16)  
+  io.Hi := mult(31, 16)
 }
-
 ```
 
 Notice that we never specify the width of the value *mult* anywhere in the Chisel source. Normally if we performed this in Verilog we would have had to specify the width beforehand. But a look at the generated Verilog for this example shows that Chisel correctly inferred the *mult* value to be 32 bits wide:
@@ -229,7 +228,6 @@ Note that for some operations such as addition and multiplication, that number o
 Consider the following example where we multiply two 16 bit numbers *A* and *B* together. Note that the product of two 16 bit numbers is at worst 32 bits wide.
 
 ```scala
-//A 4-bit adder with carry in and carry out
 class HiLoMultiplier() extends Module {
   val io = IO(new Bundle {
     val A  = Input(UInt(16.W))
@@ -310,27 +308,27 @@ val false_value = false.B
 When assigning values, it is required that you assign a value of the same type. For instance, if you try to assign a Bool type to an output value that is expecting a UInt type, you will get an error.
 
 ```scala
-  ...
-  val io  = IO(new Bundle {
-    val in  = Input(UInt(2.W))
-    val out = Output(UInt(1.W))
-  }
-  // attempted Bool assignment to UInt
-  io.out := (in === 0.U) 
-  ...
+...
+val io  = IO(new Bundle {
+  val in  = Input(UInt(2.W))
+  val out = Output(UInt(1.W))
+}
+// attempted Bool assignment to UInt
+io.out := (in === 0.U) 
+...
 ```
 
 The correct way to perform the intended operation is to cast the resulting Bool type to a UInt using
  the *asUInt()* cast. The correct Chisel code will look like:
 
 ```scala
-  ...
-  val io = IO(new Bundle {
-    val in  = Input(UInt(2.W))
-    val out = Output(UInt(1.W))
-  })
-  io.out := (in === UInt(0)).asUInt // UInt cast
-  ...
+...
+val io = IO(new Bundle {
+  val in  = Input(UInt(2.W))
+  val out = Output(UInt(1.W))
+})
+io.out := (in === 0.U).asUInt // UInt cast
+...
 ```
 
 Some of the common casts that you may use are:

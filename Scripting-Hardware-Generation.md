@@ -14,22 +14,22 @@ class Adder(n: Int) extends Module {
     val Cout = Output(UInt(1.W))
   })
   // create a vector of FullAdders
-  val FAs   = Vec.fill(n){ Module(new FullAdder()).io }
-  val carry = Vec.fill(n+1){ UInt(width = 1) }
-  val sum   = Vec.fill(n){ Bool() }
+  val FAs = Vec(Seq.fill(n) { Module(new FullAdder()).io })
+  val carry = Vec(Seq.fill(n + 1) { UInt(1.W) })
+  val sum = Vec(Seq.fill(n) { Bool() })
 
   // first carry is the top level carry in
   carry(0) := io.Cin
 
   // wire up the ports of the full adders
-  for(i <- 0 until n) {
-     FAs(i).a   := io.A(i)
-     FAs(i).b   := io.B(i)
-     FAs(i).cin := carry(i)
-     carry(i+1) := FAs(i).cout
-     sum(i)     := FAs(i).sum.toBool()
+  for (i <- 0 until n) {
+    FAs(i).a := io.A(i)
+    FAs(i).b := io.B(i)
+    FAs(i).cin := carry(i)
+    carry(i + 1) := FAs(i).cout
+    sum(i) := FAs(i).sum.toBool()
   }
-  io.Sum  := sum.toBits().toUInt()
+  io.Sum := sum.asUInt()
   io.Cout := carry(n)
 }
 ```
@@ -54,16 +54,16 @@ From the definitions below, we notice that for these simple counters, the I/O in
 
 ```scala
 // Simple up counter that increments from 0 and wraps around
-class UpCounter(CounterWidth:Int) extends Module {
+class UpCounter(CounterWidth: Int) extends Module {
   val io = IO(new Bundle {
     val output = Output(UInt(CounterWidth.W))
     val ce     = Input(Bool())
   })...
 }
 
-// Simple down counter that decrements from 
+// Simple down counter that decrements from
 // 2^CounterWidth-1 then wraps around
-class DownCounter(CounterWidth:Int) extends Module{
+class DownCounter(CounterWidth: Int) extends Module {
   val io = IO(new Bundle {
     val output = Output(UInt(CounterWidth.W))
     val ce     = Input(Bool())
@@ -136,11 +136,11 @@ The following Chisel code shows an alternate implementation of an counter using 
 
 ```scala
 object Counter {
-  def wrapAround(n: UInt, max: UInt) = 
+  def wrapAround(n: UInt, max: UInt) =
     Mux(n > max, 0.U, n)
 
   def counter(max: UInt, en: Bool, amt: UInt) = {
-    val x = RegInit(0.U(max.getWidth))
+    val x = RegInit(0.U(max.getWidth.W))
     x := wrapAround(x + amt, max)
     x
   }
