@@ -96,7 +96,7 @@ class MemorySearch extends Module {
     val target  = Input(UInt(4.W))
     val address = Output(UInt(3.W))
     val en      = Input(Bool()) 
-    val done    = Input(Bool()) 
+    val done    = Output(Bool()) 
   })
   val index  = RegInit(0.U(3.W)) 
   val list   = Vec(0.U, 4.U, 15.U, 14.U, 2.U, 5.U, 13.U) 
@@ -346,5 +346,6 @@ Notice how it support size and width parameters n and w and how the address widt
 ./run-problems DynamicMemorySearch
  
 until your circuit passes the tests.
-[Prev (Creating Your Own Project)](Creating Your Own Project) 
-[Next (Scripting Hardware Generation)](Scripting Hardware Generation)
+
+
+[Prev (Creating Your Own Project)](Creating-Your-Own-Project) [Next (Scripting Hardware Generation)](scripting-hardware-generation)

@@ -7,12 +7,12 @@ Scala.
 ## Development Tool Installation
 
 The chisel tutorials should be able to be run on a variety of modern systems.  
-For the most update instructions on
-preparing your machine for Chisel see [Chisel Installation Preparation](https://github.com/ucb-bar/chisel3/wiki/Installation Preparation)
+For the most update instructions on preparing your machine for Chisel see
+[Chisel Installation Preparation](https://github.com/ucb-bar/chisel3/wiki/Installation%20Preparation)
 
 ## Setting Up the Tutorial
 
-In subsequent tutorials, you will be using the files distributed in the chisel-tutorial repository. To obtain these tutorials files, \verb+cd+ to the directory = \verb+$DIR+ where you want to place the Chisel tutorial and type:
+In subsequent tutorials, you will be using the files distributed in the chisel-tutorial repository. To obtain these tutorial files, `cd` to the parent of the directory where you want to place the Chisel tutorial and type:
 
 ```bash
 export DIR=~/chisel-workspace
@@ -23,7 +23,10 @@ cd chisel-tutorial
 ```
 
 You will now be in your copy of the Chisel Tutorial repository will then be in **$DIR/chisel-tutorial**.  
-Define this as a variable in your bash environment named \verb+$TUT_DIR+.
+For later convenience, define this as a variable in your bash environment named `TUT_DIR`:
+```bash
+export TUT_DIR=$DIR/chisel-tutorial
+```
 
 This is the Chisel tutorial directory structure you should see, which is explained more in the next tutorial:
 
@@ -52,4 +55,4 @@ chisel-tutorial
        - util/
          - TutorialRunner.scala
 
- - [Next (The Basics)](The Basics)
+[Next (The Basics)](the-basics)

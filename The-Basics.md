@@ -81,7 +81,7 @@ After the import declarations you will see the Scala class definition for the Ch
 You can think of this as almost the same thing as a module declaration in Verilog.
 
 Next we see the I/O specification for this component in the `val io = IO(new Bundle{...})` definition.
-You will notice that the bundle takes several arguments as part of its construction, each with a specified type (UInt, Bool, etc.), a direction (either INPUT or OUTPUT), and a bit width.
+You will notice that the bundle takes several arguments as part of its construction, each with a specified type (UInt, Bool, etc.), a bit width, and wrapped into a direction (either Input or Output).
 If a bit width is not specified, Chisel will infer the appropriate bit width for you (in this case default to 1).
 The `io` Bundle is essentially a constructor for the component interface.
 
@@ -93,7 +93,11 @@ val x = Reg(UInt()) // declares x as UInt register
 val y = Reg(UInt()) // declares y as UInt register
 ```
 
-The `when` statement tells Chisel to perform the operation on a positive clock edge if the condition is true, treating the left hand assignments as synchronous.
+The `when` statement tells Chisel to perform the operation when the condition is true.
+In hardware this is basically a multiplexer selecting the values in the `when` block
+when the condition is true, otherwise selecting the default assignment or keep a register value.
+With an register on the left hand side of the expression, the assignment is executed
+on a positive clock edge if the condition is true.
 This is similar to how Verilog uses `always @ (posedge clk)` to specify synchronous logic.
 
 Finally we see the output assignments for the computation for `io.z` and `io.v`.
@@ -287,7 +291,7 @@ In this section we explore how to instantiate registers in Chisel by constructin
 In Chisel, when you instantiate a register there are several ways to specify the connection of the input to a register.
 As shown in the GCD example, you can "declare" the register and assign what it's input is connected to in a `when...` block or you can simply pass the value that the register is clocking as a parameter to the register.
 
-If you choose to pass a next value to the register on construction using the `next` named parameter, it will clock the new value every cycle unconditionally:
+If you choose to pass a next value to the register on construction using the `next` named parameter, or the specialized register constructor `RegNext`, it will clock the new value every cycle unconditionally:
 
 ```scala
 // Clock the new register value on every cycle
@@ -364,9 +368,9 @@ The new shift register now looks like:
 ```scala
 class ShiftRegister extends Module {
   val io = IO(new Bundle {
-    val in     = UInt(INPUT, 1)
-    val enable = Bool(INPUT)
-    val out    = UInt(OUTPUT, 1)
+    val in     = Input(UInt(1.W))
+    val enable = Input(Bool())
+    val out    = Output(UInt(1.W))
   })
 
   val r0 = Reg(UInt())
@@ -390,14 +394,15 @@ Notice that it is not necessary to specify an `.otherwise` condition as Chisel w
 
 Chisel allows you to specify a synchronous reset to a certain value by specifying an additional parameter when you first declare them.
 In our shift register, let's add a reset capability that resets all the register values to zero synchronously.
-To do this we need to provide our register declarations a little more information using the `init` parameter with what value we want on a synchronous reset:
+To do this we need to provide our register declarations a little more information using the `init` parameter,
+or using the specialized constructor  `RegInit`, with what value we want on a synchronous reset:
 
 ```scala
 class ShiftRegister extends Module {
   val io = IO(new Bundle {
     val in     = Input(UInt(1.W))
     val enable = Input(Bool())
-    val out    = UInt(OUTPUT, 1)
+    val out    = Output(UInt(1.W)
   })
   // Register reset to zero
   val r0 = RegInit(0.UInt(1.W))
@@ -425,7 +430,7 @@ class ShiftRegister extends Module {
   val io = IO(new Bundle {
     val in     = Input(UInt(1.W))
     val enable = Input(Bool())
-    val out    = UInt(OUTPUT, 1)
+    val out    = Output(UInt(1.W))
   })
   val r0 = Reg(UInt())
   val r1 = Reg(UInt())
@@ -453,11 +458,11 @@ This will generate slightly different looking Verilog source code but will still
 The following exercises can be found in your
 `$TUT_DIR/src/main/scala/problems/` folder. You will find that some parts of
 the tutorial files have been completed for you and the section that
-you need to will need to complete is indicated in the file. The
+you need to complete is indicated in the file. The
 solutions to each of these exercises can be found in the
 `$TUT_DIR/src/main/scala/solutions/` folder.
 
-The first tutorial problem is to write write a sequential circuit that sums `in` values. 
+The first tutorial problem is to write a sequential circuit that sums `in` values. 
 You can find the template in `$TUT_DIR/src/main/scala/problems/Accumulator.scala` including a stubbed out version of the circuit:
 ```scala
 class Accumulator extends Module {
@@ -493,3 +498,5 @@ Edit the `src/main/scala/problems/Accumulator.scala` source file and execute the
 %<IS THIS EVEN A GOOD IDEA BECAUSE THEY DON'T REALLY KNOW ANYTHING YET>
 %
 --->
+
+[Prev (Chisel Installation)](chisel-installation) [Next (Basic Types and Operations)](basic-types-and-operations)

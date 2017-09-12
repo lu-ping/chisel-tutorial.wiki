@@ -285,5 +285,5 @@ until your circuit passes the tests.
 %
 --->
 
-[Prev (Basic Types and Operations)](Basic Types and Operations) 
-[Next (Writing Scala Testbenches)](Writing Scala Testbenches)
+[Prev (Basic Types and Operations)](basic-types-and-operations) 
+[Next (Writing Scala Testbenches)](writing-scala-testbenches)

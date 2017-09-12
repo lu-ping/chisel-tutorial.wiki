@@ -1,0 +1,15 @@
+- [Home](home)
+- The Tutorial
+  - [Chisel Installation](chisel-installation)
+  - [The Basics](the-basics)
+  - [Basic Types and Operations](basic-types-and-operations)
+  - [Instantiating Modules](instantiating-modules)
+  - [Writing Scala Testbenches](writing-scala-testbenches)
+  - [Creating Your Own Project](creating-your-own-project)
+  - [Conditional Assignments and Memories](conditional-assignments-and-memories)
+  - [Scripting Hardware Generation](scripting-hardware-generation)
+- How to Read Chisel
+  - [How to Read a Chisel Program: The Router Circuit](How-to-Read-the-Router-Example)
+  - [How to Read a Chisel Program: The Router Circuit, Continued](How-to-Read-the-Router-Example-Continued)
+  <!-- - [How to Read a Chisel Program: The Router Tester](How-to-Read-the-Router-Tester) -->
+- [FAQ : Frequently Asked Questions](frequently-asked-questions)
