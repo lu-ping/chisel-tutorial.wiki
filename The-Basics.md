@@ -373,10 +373,10 @@ class ShiftRegister extends Module {
     val out    = Output(UInt(1.W))
   })
 
-  val r0 = Reg(UInt(1.W))
-  val r1 = Reg(UInt(1.W))
-  val r2 = Reg(UInt(1.W))
-  val r3 = Reg(UInt(1.W))
+  val r0 = Reg(UInt())
+  val r1 = Reg(UInt())
+  val r2 = Reg(UInt())
+  val r3 = Reg(UInt())
 
   when (io.enable) {
     r0 := io.in
@@ -432,10 +432,10 @@ class ShiftRegister extends Module {
     val enable = Input(Bool())
     val out    = Output(UInt(1.W))
   })
-  val r0 = Reg(UInt(1.W))
-  val r1 = Reg(UInt(1.W))
-  val r2 = Reg(UInt(1.W))
-  val r3 = Reg(UInt(1.W))
+  val r0 = Reg(UInt())
+  val r1 = Reg(UInt())
+  val r2 = Reg(UInt())
+  val r3 = Reg(UInt())
   when(reset) {
     r0 := 0.U
     r1 := 0.U
