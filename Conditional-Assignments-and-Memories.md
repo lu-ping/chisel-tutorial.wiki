@@ -34,7 +34,7 @@ class StackPointer(size:Int) extends Module {
     val pop  = Input(Bool()) 
   })
  
-  val sp = RegInit(0.U(log2Up(size).W)) 
+  val sp = RegInit(0.U(log2Ceil(size).W)) 
  
   when (io.en && io.push && (sp != (size-1).U)) {
     sp := sp + 1.U 
@@ -322,7 +322,7 @@ class Stack(size: Int) extends Module {
 }
 ```
  
-Since the module is parametrized to be have size entries, in order to correctly extract the minimum width of the stack pointer sp we take the log2Up(size).
+Since the module is parametrized to be have size entries, in order to correctly extract the minimum width of the stack pointer sp we take the log2Ceil(size).
 This takes the base 2 logarithm of size and rounds up.
 
 ### Load/Search Mem Problem
