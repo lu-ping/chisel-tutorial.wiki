@@ -138,9 +138,11 @@ class ByteSelector extends Module {
 }
 ```
 
-### Bit Concatenation}
+### Bit Concatenation
 
-Chisel also allows you to easily concatenate bits together using *Cat*. Suppose you have a data bus that you would like to drive with two seperate words *A* and *B*. In order to concatenate these two values together we simply sa:
+Chisel also allows you to easily concatenate bits together using *Cat*.
+Suppose you have a data bus that you would like to drive with two seperate words *A* and *B*.
+In order to concatenate these two values together we simply say:
 
 ```scala
 val A = UInt(32.W)
@@ -148,7 +150,19 @@ val B = UInt(32.W)
 val bus = Cat(A, B) // concatenate A and B
 ```
 
-Again, the first argument to *Cat* will be placed in the high part while the second argument gets the low part of *bus*. Thus for this example bits 0 to 31 of *bus* correspond to *B*, while bits 32 to 63 correspond to *A*. 
+Again, the first argument to *Cat* will be placed in the high part while the second argument gets the low part of *bus*.
+Thus for this example bits 0 to 31 of *bus* correspond to *B*, while bits 32 to 63 correspond to *A*. 
+
+**Note** - *Cat* is implemented in the utility package, external to Chisel core.
+In order to make it available to your source code, you will need to instruct the Scala compiler to import its definition:
+```scala
+import chisel3.util.Cat
+```
+or
+```scala
+import chisel3.util._
+```
+to import all the utility definitions.
 
 ### **LFSR16**
 
