@@ -422,7 +422,7 @@ class ShiftRegister extends Module {
 Notice that reset value can actually be any value, simply replace the zeros and width to appropriate values.
 
 Chisel also has an implict global `reset` signal that you can use in a `when` block.
-The reset signal is conveniently called `reset` and does not have to be declared.
+The reset signal is conveniently called `reset` and does not have to be declared, but in order to treat it as a Bool, you need to add the `toBool` cast.
 The shift register using this implict global reset now looks like:
 
 ```scala
@@ -436,7 +436,7 @@ class ShiftRegister extends Module {
   val r1 = Reg(UInt())
   val r2 = Reg(UInt())
   val r3 = Reg(UInt())
-  when(reset) {
+  when(reset.toBool) {  // interpret reset as a Bool
     r0 := 0.U
     r1 := 0.U
     r2 := 0.U

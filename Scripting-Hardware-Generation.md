@@ -29,7 +29,7 @@ class Adder(n: Int) extends Module {
     carry(i + 1) := FAs(i).cout
     sum(i) := FAs(i).sum.toBool()
   }
-  io.Sum := sum.asUInt()
+  io.Sum := sum.asUInt
   io.Cout := carry(n)
 }
 ```

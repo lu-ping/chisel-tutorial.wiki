@@ -53,7 +53,7 @@ object Basic_Types_and_Operations {
     } .elsewhen (io.opcode === 8.U) {
       io.out := io.a < io.b //set on A less than B
     } .otherwise {
-      io.out :=  (io.a === io.b).asUInt() //set on A equal to B
+      io.out :=  (io.a === io.b).asUInt //set on A equal to B
     }
   }
 
@@ -93,7 +93,7 @@ object Basic_Types_and_Operations {
       val out = Output(UInt(1.W))
     })
     io.out := (io.in === 0.U) // no cast
-    io.out := (io.in === 0.U).asUInt() // UInt cast
+    io.out := (io.in === 0.U).asUInt // UInt cast
 
   }
 }
@@ -286,7 +286,7 @@ object Instantiating_Modules {
     Adder3.io.a   := io.A(3)
     Adder3.io.b   := io.B(3)
     Adder3.io.cin := Adder2.io.cout
-    io.Sum  := Cat(Adder3.io.sum, s2).asUInt()
+    io.Sum  := Cat(Adder3.io.sum, s2).asUInt
     io.Cout := Adder3.io.cout
   }
   val ufix5_vec10 = Vec( 10, UInt(5.W) )
@@ -347,7 +347,7 @@ object Instantiating_Modules {
       carry(i+1) := FAs(i).cout
       sum(i)     := FAs(i).sum.toBool()
     }
-    io.Sum  := sum.asUInt()
+    io.Sum  := sum.asUInt
     io.Cout := carry(n)
   }
 
@@ -404,7 +404,7 @@ object ScriptingHardwareGeneration {
       carry(i + 1) := FAs(i).cout
       sum(i) := FAs(i).sum.toBool()
     }
-    io.Sum := sum.asUInt()
+    io.Sum := sum.asUInt
     io.Cout := carry(n)
   }
 
@@ -649,7 +649,7 @@ object TheBasics {
     val r1 = Reg(UInt())
     val r2 = Reg(UInt())
     val r3 = Reg(UInt())
-    when(reset) {
+    when(reset.toBool) {
       r0 := 0.U
       r1 := 0.U
       r2 := 0.U

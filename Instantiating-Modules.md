@@ -44,7 +44,7 @@ class Adder4 extends Module {
   Adder3.io.a   := io.A(3)
   Adder3.io.b   := io.B(3)
   Adder3.io.cin := Adder2.io.cout
-  io.Sum  := Cat(Adder3.io.sum, s2).asUInt()
+  io.Sum  := Cat(Adder3.io.sum, s2).asUInt
   io.Cout := Adder3.io.cout
 }
 ```
@@ -157,7 +157,7 @@ class Adder(n: Int) extends Module {
     carry(i+1) := FAs(i).cout
     sum(i)     := FAs(i).sum.toBool()
   }
-  io.Sum  := sum.asUInt()
+  io.Sum  := sum.asUInt
   io.Cout := carry(n)
 }
 ```
