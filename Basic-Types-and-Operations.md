@@ -67,7 +67,7 @@ class BasicALU extends Module {
   } .elsewhen (io.opcode === 8.U) {
     io.out := io.a < io.b //set on A less than B
   } .otherwise {
-    io.out :=  (io.a === io.b).asUInt() //set on A equal to B
+    io.out :=  (io.a === io.b).asUInt //set on A equal to B
   }
 }
 ```
@@ -333,7 +333,7 @@ io.out := (in === 0.U)
 ```
 
 The correct way to perform the intended operation is to cast the resulting Bool type to a UInt using
- the *asUInt()* cast. The correct Chisel code will look like:
+ the *asUInt* cast. The correct Chisel code will look like:
 
 ```scala
 ...
