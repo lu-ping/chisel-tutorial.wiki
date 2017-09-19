@@ -5,7 +5,7 @@ Chisel's Scala based testbench is the first line of defense against simple bugs 
 Below is the *ByteSelector.scala* module definition from the previous tutorial and the corresponding Chisel test harness.
 
 ```scala
-package TutorialExamples
+package examples
 
 import chisel3._
 
@@ -81,34 +81,45 @@ where *peek* gets the value of a signal from the DUT.
 
 ### Simulation Debug Output
 
-Now suppose we run the testbench for the *ByteSelector* defined previously. To do this, *cd* into the *$DIR/problems* directory and run *make ByteSelector*.
+Now suppose we run the testbench for the *ByteSelector* defined previously.
+To do this, run `./run-examples.sh ByteSelector --is-verbose` from the tutorials directory.
+We've added the *is-verbose* flag to get the actual sequence of *peeks* and *pokes* used during the test.
 
 When we run the testbench, we will notice that the simulation produces debug output every time the *step* function is called. Each of these calls gives the state of the inputs and outputs to the *ByteSelector* and whether the check between the reference output and expected output matched as shown below:
 
 ```bash
-STARTING ../emulator/problems/ByteSelector
----
-POKE ByteSelector__io_in <- 12345678
-POKE ByteSelector__io_offset <- 0
-STEP 1 <- 0
-PEEK ByteSelector__io_out -> 0x4e
-EXPECT ByteSelector__io_out <- 78 == 78 PASS
-POKE ByteSelector__io_in <- 12345678
-POKE ByteSelector__io_offset <- 1
-STEP 1 <- 0
-PEEK ByteSelector__io_out -> 0x61
-EXPECT ByteSelector__io_out <- 97 == 97 PASS
-...
-POKE ByteSelector__io_in <- 12345678
-POKE ByteSelector__io_offset <- 3
-STEP 1 <- 0
-PEEK ByteSelector__io_out -> 0x00
-EXPECT ByteSelector__io_out <- 0 == 0 PASS
-PASSED   // Final pass assertion
-[success] Total time: 6 s, completed Feb 23, 2014 9:52:22 PM
+Starting tutorial ByteSelector
+[info] [0.006] Elaborating design...
+[info] [0.201] Done elaborating.
+Total FIRRTL Compile Time: 363.1 ms
+Total FIRRTL Compile Time: 56.7 ms
+End of dependency graph
+Circuit state created
+[info] [0.001] SEED 1505836830809
+[info] [0.003]   POKE io_in <- 12345678
+[info] [0.004]   POKE io_offset <- 0
+[info] [0.004] STEP 0 -> 1
+[info] [0.006] EXPECT AT 1   io_out got 78 expected 78 PASS
+[info] [0.007]   POKE io_in <- 12345678
+[info] [0.007]   POKE io_offset <- 1
+[info] [0.007] STEP 1 -> 2
+[info] [0.009] EXPECT AT 2   io_out got 97 expected 97 PASS
+[info] [0.009]   POKE io_in <- 12345678
+[info] [0.010]   POKE io_offset <- 2
+[info] [0.010] STEP 2 -> 3
+[info] [0.012] EXPECT AT 3   io_out got 188 expected 188 PASS
+[info] [0.012]   POKE io_in <- 12345678
+[info] [0.012]   POKE io_offset <- 3
+[info] [0.012] STEP 3 -> 4
+[info] [0.014] EXPECT AT 4   io_out got 0 expected 0 PASS
+test ByteSelector Success: 4 tests passed in 9 cycles taking 0.028873 seconds
+[info] [0.015] RAN 4 CYCLES PASSED
+Tutorials passing: 1
 ```
 
-Also notice that there is a final pass assertion "PASSED" at the end which corresponds to the *allGood* at the very end of the testbench. In this case, we know that the test passed since the allGood assertion resulted in a "PASSED". In the event of a failure, the assertion would result in a "FAILED" output message here.
+Also notice that there is a final pass assertion "PASSED" at the end which corresponds to the *allGood* at the very end of the testbench.
+In this case, we know that the test passed since the allGood assertion resulted in a "PASSED".
+In the event of a failure, the assertion would result in a "FAILED" output message here.
 
 ### General Testbench
 
@@ -119,11 +130,12 @@ In general, the scala testbench should have the following rough structure:
  - Check expected values using *expect* (and/or *peek*)
  - Repeat until all appropriate test cases verified
 
-For sequential modules we may want to delay the output definition to the appropriate time as the *step* function implicitly advances the clock one period in the simulation. Unlike Verilog, you do not need to explicitly specify the timing advances of the simulation; Chisel will take care of these details for you.
+For sequential modules we may want to delay the output definition to the appropriate time as the *step* function implicitly advances the clock one period in the simulation.
+Unlike Verilog, you do not need to explicitly specify the timing advances of the simulation; Chisel will take care of these details for you.
 
 ### *Max2 Testbench*
 
-In this assignment, write a tester for the *Max2* circuit:
+In this assignment, write a tester for the *Max2* circuit (found in *$TUT_DIR/src/main/scala/problems/Max2.scala* ):
 
 ```scala
 class Max2 extends Module {
@@ -136,17 +148,20 @@ class Max2 extends Module {
 }
 ```
 
-found in *$TUT_DIR/problems/Max2.scala* by filling in the following tester:
+by filling in the following tester (found in *$TUT_DIR/src/test/scala/problems/Max2Tests.scala* ):
 
 ```scala
-class Max2Tests(c: Max2) extends Tester(c) {
+class Max2Tests(c: Max2) extends PeekPokeTester(c) {
   for (i <- 0 until 10) {
-    // FILL THIS IN HERE
+
+    // Implement below ----------
+
     poke(c.io.in0, 0)
     poke(c.io.in1, 0)
-    // FILL THIS IN HERE
     step(1)
     expect(c.io.out, 1)
+
+    // Implement above ----------
   }
 }
 ```
@@ -161,13 +176,15 @@ val in0 = rnd.nextInt(lim)
 Run 
 
 ```bash
-make Max2.out
+./run-problem.sh Max2
 ```
  
 until the circuit passes your tests.
 
 ### Limitations of the Testbench
 
-The Chisel testbench works well for simple tests and small numbers of simulation iterations. However, for larger test cases, the Chisel testbench quickly becomes more complicated and slower simply due to the inefficiency of the infrastructure. For these larger and more complex test cases, we recommend using the C++ emulator or Verilog test harnesses which run faster and can handle more rigorous test cases.
+The Chisel testbench works well for simple tests and small numbers of simulation iterations.
+However, for larger test cases, the Chisel testbench quickly becomes more complicated and slower simply due to the inefficiency of the infrastructure.
+For these larger and more complex test cases, we recommend using the C++ emulator or Verilog test harnesses which run faster and can handle more rigorous test cases.
 
 [Prev (Instantiating Modules)](instantiating-modules) [Next (Creating Your Own Project)](creating-your-own-project)
