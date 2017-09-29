@@ -126,7 +126,7 @@ Tutorials passing: 1
 [success] Total time: 2 s, completed Sep 16, 2016 10:15:32 AM
 ```
 
-In addition to the debug output, the build also creates a `test_run_dir/examples.GCD/GCD.fir` file, containing the firrtl definition of the GCD circuit and its tester.
+In addition to the debug output, the build also creates a `test_run_dir/examples/GCD/GCD.fir` file, containing the firrtl definition of the GCD circuit and its tester.
 We will talk about this more later.
 
 #### Generating Verilog
@@ -134,12 +134,12 @@ We will talk about this more later.
 One of the most powerful features of Chisel is its ability to generate FPGA and ASIC Verilog from the Scala sources that you use to construct a circuit.
 To do this, we use an environment variable to specify a different tester backend:
 ```bash
-TESTER_BACKENDS=verilator ./run-examples.sh GCD
+./run-examples.sh GCD --backend-name verilator
 ```
 
 This will instruct the tester driver to generate Verilog output and use Verilator to generate a C++ simulation from the generated Verilog for the specified Chisel component.
 When the Verilog generation finishes, you should see a [success] message similar to the one you saw after running the firrtl-interpreter backend.
-If you look in the `test_run_dir/examples.GCD/` directory, you will see quite a few additional files, notably:
+If you look in the `test_run_dir/examples/GCD/` directory, you will see quite a few additional files, notably:
 * GCD.v - Verilog representation of the Chisel circuit,
 * GCD.vcd - waveform dump of the circuit signals during the simulation.
 
