@@ -55,7 +55,9 @@ for (t <- 0 until 4) {
 ```
 
 Next we step the circuit.  We next advance the simulation by calling the *step* function. This effectively advances the simulation one clock cycle in the presence of sequential logic. 
-% Martin: Something needs to be said what step does relative to combinational circuits
+<!---
+Martin: Something needs to be said what step does relative to combinational circuits
+--->
 
 ```scala
 step(1)
