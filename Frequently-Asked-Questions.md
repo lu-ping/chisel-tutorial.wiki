@@ -2,8 +2,8 @@
 
 Here is the quick way.  We'll take advantage of the fact that the verilator backend creates a vcd output file by default, so we'll make it run instead of the default interpreter backend.  
 Let's use the example of running the examples.Adder tutorial.  Run it as follows from the command line prompt.
-```
-TESTER_BACKENDS="verilator" ./run-examples.sh Adder
+```bash
+./run-examples.sh Adder --backend-name verilator
 ```
 The vcd file will appear here
 ```
