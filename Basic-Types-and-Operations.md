@@ -101,16 +101,16 @@ A list of commonly used UInt operations is given in the table below:
 
 ### Bit Extraction
 
-The UInt class allows you to extract bits based on their index of their representation. Given an *n*+ bit wide value *value* we can extract the bits *x*+ through *y*+ (n > x > y >= 0) by simply doing the following:
+The UInt class allows you to extract bits based on their index of their representation. Given an *n* bit wide value *value* we can extract the bits *x* through *y* (n > x > y >= 0) by simply doing the following:
 
 ```scala
 // extracts the x through y bits of value
 val x_to_y = value(x, y) 
 ```
 
-Note that the higher index is specified first in the argument list when extraction the bits. Also notice that the bits in the UInt are zero indexed so the highest bit that can be extracted from an *n*+ bit wide value is *n-1*+.
+Note that the higher index is specified first in the argument list when extraction the bits. Also notice that the bits in the UInt are zero indexed so the highest bit that can be extracted from an *n* bit wide value is *n-1*.
 
-If you just want to extract a single bit from the value, say bit *x*+ we simply need to specify a single index instead as follows:
+If you just want to extract a single bit from the value, say bit *x* we simply need to specify a single index instead as follows:
 ```scala
 // extract the x-th bit from value
 val x_of_value = value(x)
@@ -166,7 +166,7 @@ to import all the utility definitions.
 
 ### **LFSR16**
 
-In this assignment, write the *LFSR16*+ circuit as shown below:
+In this assignment, write the *LFSR16* circuit as shown below:
 
 ![Figure 1: Block Diagram of 4-Bit Adder](figs/LFSR16.png)
 
@@ -182,9 +182,9 @@ class LFSR16 extends Module {
   io.out := 0.U
 }
 ```
-found in *$TUT_DIR/src/main/scala/problems/LFSR16.scala*+.
+found in *$TUT_DIR/src/main/scala/problems/LFSR16.scala*.
 Make sure to define and initialize an internal register to one and 
-update it when *inc*+ is asserted.
+update it when *inc* is asserted.
 Use bit concatentation and bit extraction 
 in conjunction with the xor operator *^*.  Run 
 
