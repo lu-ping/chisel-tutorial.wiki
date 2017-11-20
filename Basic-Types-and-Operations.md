@@ -274,7 +274,7 @@ val true_value  = true.B
 val false_value = false.B
 ```
 
-% As shown in the *BasicALU* example, in order to use a Bool value as a UInt type and assign it to an output, a cast to UInt is required.
+As shown in the *BasicALU* example, in order to use a Bool value as a UInt type and assign it to an output, a cast to UInt is required.
 
 ## Casting Between Types
 
