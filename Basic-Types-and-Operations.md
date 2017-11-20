@@ -72,7 +72,7 @@ class BasicALU extends Module {
 }
 ```
 
-You will notice that there are multiple reassignments to *io.output* inside a *when* block which indicates that the value of *io.output* can take many different values depending on the *io.opcode* in this example. Also notice that in order to specify constants to add to our operands, we must also specify them as a UInt type as UInt operations on different type operands is not allowed.
+You will notice that there are multiple reassignments to *io.out* inside a *when* block which indicates that the value of *io.out* can take many different values depending on the *io.opcode* in this example. Also notice that in order to specify constants to add to our operands, we must also specify them as a UInt type as UInt operations on different type operands is not allowed.
 
 ```scala
 // Specify that 1 is a UInt type
