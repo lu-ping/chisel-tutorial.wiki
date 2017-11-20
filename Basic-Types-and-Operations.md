@@ -194,7 +194,7 @@ test:run-main problems.Launcher LFSR16
 ```
 Fix your program as necessary and re-run until it works.
 
-### UInt Operation Bit Inference}
+### UInt Operation Bit Inference
 
 Note that for some operations such as addition and multiplication, that number of resulting bits of the computation can be greater than the number of bits for the operands. 
 
@@ -235,7 +235,7 @@ module HiLoMultiplier(
 endmodule
 
 ```
-### UInt Operation Bit Inference}
+### UInt Operation Bit Inference
 
 Note that for some operations such as addition and multiplication, that number of resulting bits of the computation can be greater than the number of bits for the operands. 
 
