@@ -208,7 +208,7 @@ class Mul extends Module {
 }
 ```
 
-As a hint build the lookup table using a rom constructed from the `tab` lookup table represented as a Scala ArrayBuffer with incrementally added elements (using \verb!+=!):
+As a hint build the lookup table using a rom constructed from the `tab` lookup table represented as a Scala ArrayBuffer with incrementally added elements (using `+=`):
 
 ```scala
 val tab = Vec(muls)
