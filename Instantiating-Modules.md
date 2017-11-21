@@ -177,8 +177,7 @@ For instance, if we wanted to instantiate a 4-bit version of the `Adder` module 
 val adder4 = Module(new Adder(4))
 ```
 
-% Martin: Shouldn't this be called ``named'' parameter instead of ``explicite''?
-We can also instantiate the `Adder` by explicitly specifying the value of it parameter `n` like the this:
+We can also instantiate the `Adder` by explicitly specifying the value of its parameter `n` like the this:
 
 ```scala
 val adder4 = Module(new Adder(n = 4))
