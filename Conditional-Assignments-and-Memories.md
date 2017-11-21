@@ -147,13 +147,13 @@ Notice that this can easily be easily expanded to check many different condition
 ### Read Only Memories
 To instantiate read only memories in Chisel, we use a vector of constant literals.
 For example, in order to instantiate an 4 entry read only memory with the values 0 to 3, the definition would look like the following:
-The width of the Vec is width of the widest argument
 
 ```scala
 val numbers = 
   Vec(0.U, 1.U, 2.U, 3.U)
 ```
- 
+
+The width of the Vec is width of the widest argument.
 Notice that we need to specify the type of literal in the ... braces following the literals.
 Accessing the values in the read only memory is the same as accessing an entry in a Vec.
 For example, to access the 2nd entry of the memory we would use:
