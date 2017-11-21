@@ -215,7 +215,7 @@ Where <write address> refers to the entry number in the memory to write to.
 Also notice that we use the reassignment operator := when writing to the memory.
 
 For example, suppose we have a 128 entry memory of 32 bit UInt types.
-If we wanted to write a 32 bit value dataIn to the memory at location writeAddr if as write enable signal we is true, our Chisel code would look like:
+If we wanted to write a 32 bit value dataIn to the memory at location writeAddr if the write enable signal wen is true, our Chisel code would look like:
 
 ```scala
 ... 
